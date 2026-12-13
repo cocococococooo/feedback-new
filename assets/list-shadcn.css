@@ -63,3 +63,202 @@ body:has(.feedback-table-card) .ant-btn-dangerous {
 body:has(.feedback-table-card) .ant-btn-dangerous:not(:disabled):hover {
   background: rgba(228, 0, 20, 0.08) !important;
 }
+
+
+/* shadcn data-table：紧凑中性表头、轻分隔线和明确的列筛选入口 */
+body:has(.feedback-table-card) .feedback-table-card {
+  background: var(--ui-surface, #fff) !important;
+}
+
+body:has(.feedback-table-card) .feedback-table .ant-table-thead > tr > th {
+  position: relative;
+  height: 48px;
+  padding: 0 34px 0 12px !important;
+  color: var(--ui-foreground, #0a0a0a) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  white-space: nowrap;
+}
+
+body:has(.feedback-table-card) .feedback-table .ant-table-tbody > tr > td {
+  padding: 11px 12px !important;
+  color: var(--ui-foreground, #0a0a0a);
+  font-size: 13px;
+  line-height: 1.55;
+  transition: background-color .15s ease;
+}
+
+body:has(.feedback-table-card) .feedback-table .ant-table-tbody > tr:last-child > td {
+  border-bottom: 0 !important;
+}
+
+body:has(.feedback-table-card) .feedback-table-filterable-head {
+  padding-right: 38px !important;
+}
+
+.feedback-table-filter-trigger {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: inline-grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ui-subtle-foreground, #737373);
+  cursor: pointer;
+  opacity: .68;
+  transform: translateY(-50%);
+  transition: color .15s ease, background-color .15s ease, border-color .15s ease, opacity .15s ease;
+}
+
+.feedback-table-filter-trigger svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.feedback-table-filterable-head:hover .feedback-table-filter-trigger,
+.feedback-table-filter-trigger:focus-visible,
+.feedback-table-filter-trigger.is-active {
+  opacity: 1;
+}
+
+.feedback-table-filter-trigger:hover,
+.feedback-table-filter-trigger[aria-expanded="true"] {
+  border-color: var(--ui-border, #e5e5e5);
+  background: var(--ui-muted, #f5f5f5);
+  color: var(--ui-foreground, #0a0a0a);
+}
+
+.feedback-table-filter-trigger.is-active {
+  background: var(--ui-muted, #f5f5f5);
+  color: var(--ui-foreground, #0a0a0a);
+}
+
+.feedback-table-filter-trigger:focus-visible,
+.feedback-table-filter-popover button:focus-visible,
+.feedback-table-filter-input:focus-visible {
+  outline: 2px solid var(--ui-border-strong, #a1a1a1);
+  outline-offset: 2px;
+}
+
+.feedback-table-filter-popover {
+  position: fixed;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: min(420px, calc(100vh - 24px));
+  overflow: auto;
+  padding: 14px;
+  border: 1px solid var(--ui-border, #e5e5e5);
+  border-radius: 10px;
+  background: var(--ui-surface, #fff);
+  box-shadow: 0 12px 24px -8px rgb(0 0 0 / 16%), 0 4px 8px -4px rgb(0 0 0 / 10%);
+  color: var(--ui-foreground, #0a0a0a);
+  font-family: inherit;
+}
+
+.feedback-table-filter-title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.feedback-table-filter-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--ui-border, #e5e5e5);
+  border-radius: 7px;
+  background: var(--ui-surface, #fff);
+  color: var(--ui-foreground, #0a0a0a);
+  font: inherit;
+  font-size: 12px;
+}
+
+.feedback-table-filter-input::placeholder {
+  color: var(--ui-placeholder, #a3a3a3);
+}
+
+.feedback-table-filter-caption {
+  color: var(--ui-muted-foreground, #525252);
+  font-size: 11px;
+}
+
+.feedback-table-filter-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 150px;
+  overflow: auto;
+}
+
+.feedback-table-filter-value {
+  max-width: 100%;
+  padding: 4px 8px;
+  overflow: hidden;
+  border: 1px solid var(--ui-border, #e5e5e5);
+  border-radius: 6px;
+  background: var(--ui-surface, #fff);
+  color: var(--ui-muted-foreground, #525252);
+  font: inherit;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.feedback-table-filter-value:hover {
+  background: var(--ui-muted, #f5f5f5);
+  color: var(--ui-foreground, #0a0a0a);
+}
+
+.feedback-table-filter-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ui-border-subtle, #f2f2f2);
+}
+
+.feedback-table-filter-clear,
+.feedback-table-filter-apply {
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--ui-border, #e5e5e5);
+  border-radius: 7px;
+  background: var(--ui-surface, #fff);
+  color: var(--ui-foreground, #0a0a0a);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.feedback-table-filter-clear:hover {
+  background: var(--ui-muted, #f5f5f5);
+}
+
+.feedback-table-filter-apply {
+  border-color: var(--ui-primary, #171717);
+  background: var(--ui-primary, #171717);
+  color: #fff;
+}
+
+.feedback-table-filter-apply:hover {
+  opacity: .88;
+}
+
+@media (max-width: 720px) {
+  .feedback-table-filter-popover {
+    width: min(288px, calc(100vw - 24px)) !important;
+  }
+}
