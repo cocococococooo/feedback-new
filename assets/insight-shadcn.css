@@ -208,9 +208,7 @@ body:has(.demo-insight-shell) .ant-btn-primary:hover {
 /* ---- P2：一级分类 Tab 横向滚动，保持单排 ---- */
 .demo-insight-shell .demo-insight-pills {
   flex-wrap: nowrap !important;
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--ui-border) transparent;
+  overflow-x: hidden;
 }
 .demo-insight-shell .demo-insight-pills > .demo-insight-pill {
   flex: 0 0 auto;
@@ -230,8 +228,8 @@ body:has(.demo-insight-shell) .ant-btn-primary:hover {
 .demo-insight-shell .demo-insight-pills {
   width: 100%;
   max-width: 100%;
-  gap: 3px !important;
-  padding: 5px !important;
+  gap: 2px !important;
+  padding: 2px !important;
   background: rgba(245, 245, 247, 0.92) !important;
   border: 1px solid rgba(20, 20, 24, 0.06) !important;
   border-radius: 999px !important;
@@ -240,8 +238,8 @@ body:has(.demo-insight-shell) .ant-btn-primary:hover {
 }
 
 .demo-insight-shell .demo-insight-pill {
-  flex: 1 0 0%;
-  min-width: 96px;
+  flex: 1 1 0%;
+  min-width: 0;
   height: 34px !important;
   padding: 0 15px !important;
   border: 1px solid transparent !important;
@@ -250,6 +248,8 @@ body:has(.demo-insight-shell) .ant-btn-primary:hover {
   font-weight: 500 !important;
   line-height: 32px !important;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
@@ -281,7 +281,7 @@ body:has(.demo-insight-shell) .ant-btn-primary:hover {
   }
 
   .demo-insight-shell .demo-insight-pill {
-    padding: 0 13px !important;
+    padding: 0 8px !important;
   }
 }
 
