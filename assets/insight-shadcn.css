@@ -226,6 +226,63 @@ body:has(.demo-insight-shell) .ant-btn-primary:hover {
   border-radius: 5px;
 }
 
+/* ---- 分类导航：参考 Floating Pill Nav 的悬浮胶囊切换 ---- */
+.demo-insight-shell .demo-insight-pills {
+  width: fit-content;
+  max-width: 100%;
+  gap: 3px !important;
+  padding: 5px !important;
+  background: rgba(245, 245, 247, 0.92) !important;
+  border: 1px solid rgba(20, 20, 24, 0.06) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 14px rgba(20, 20, 24, 0.07), 0 1px 3px rgba(20, 20, 24, 0.04);
+  -webkit-overflow-scrolling: touch;
+}
+
+.demo-insight-shell .demo-insight-pill {
+  height: 34px !important;
+  padding: 0 15px !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  color: #686871 !important;
+  font-weight: 500 !important;
+  line-height: 32px !important;
+  white-space: nowrap;
+  transition: color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.demo-insight-shell .demo-insight-pill:hover {
+  background: rgba(255, 255, 255, 0.68) !important;
+  color: #202024 !important;
+}
+
+.demo-insight-shell .demo-insight-pill.is-active {
+  background: #fff !important;
+  border-color: rgba(20, 20, 24, 0.055) !important;
+  color: #17171b !important;
+  box-shadow: 0 2px 7px rgba(20, 20, 24, 0.1), 0 1px 2px rgba(20, 20, 24, 0.06) !important;
+  font-weight: 600 !important;
+}
+
+.demo-insight-shell .demo-insight-pill:active {
+  transform: scale(0.97);
+}
+
+.demo-insight-shell .demo-insight-pill:focus-visible {
+  outline: 2px solid var(--ui-ring) !important;
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .demo-insight-shell .demo-insight-pills {
+    width: 100%;
+  }
+
+  .demo-insight-shell .demo-insight-pill {
+    padding: 0 13px !important;
+  }
+}
+
 /* ---- P2：空状态规范化（tray 图标 + 居中说明） ---- */
 .demo-insight-shell .insight-panel-main .ant-card-body > div.py-5 {
   display: flex;
