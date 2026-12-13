@@ -241,6 +241,7 @@ body:has(.demo-insight-shell) .ant-btn-primary:hover {
 
 .demo-insight-shell .demo-insight-pill {
   flex: 1 1 0%;
+  min-width: 96px;
   height: 34px !important;
   padding: 0 15px !important;
   border: 1px solid transparent !important;
@@ -280,7 +281,6 @@ body:has(.demo-insight-shell) .ant-btn-primary:hover {
   }
 
   .demo-insight-shell .demo-insight-pill {
-    flex: 0 0 auto;
     padding: 0 13px !important;
   }
 }
