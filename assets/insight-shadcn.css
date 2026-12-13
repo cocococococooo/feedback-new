@@ -253,6 +253,12 @@ body:has(.demo-insight-shell) .ant-btn-primary:hover {
   transition: color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
+/* Override the earlier scroll-tab rule so all nine pills share the full track evenly. */
+.demo-insight-shell .demo-insight-pills > .demo-insight-pill {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+}
+
 .demo-insight-shell .demo-insight-pill:hover {
   background: rgba(255, 255, 255, 0.68) !important;
   color: #202024 !important;
