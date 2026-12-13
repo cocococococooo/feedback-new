@@ -429,3 +429,16 @@ body:has(.demo-insight-shell) .demo-badge {
   border-radius: 999px;
   background: #12b76a;
 }
+
+/* ---- 超宽视口：看板与洞察正文限制最大宽度并在右侧主内容区居中 ---- */
+.overview-page-shell > .live-overview {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+.demo-page:has(.demo-insight-shell) {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+}
