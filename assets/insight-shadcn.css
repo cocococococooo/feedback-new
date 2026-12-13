@@ -439,6 +439,12 @@ body:has(.demo-insight-shell) .demo-badge {
 
 .demo-page:has(.demo-insight-shell) {
   width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.demo-page:has(.demo-insight-shell) > .demo-insight-shell {
+  width: 100%;
   max-width: 1440px;
   margin-inline: auto;
 }
