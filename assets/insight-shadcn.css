@@ -1,0 +1,366 @@
+/* ==========================================================================
+   AI 洞察报告页 — 按 shadcn/ui 规范优化
+   仅作用于洞察页（.demo-insight-shell / body:has(.demo-insight-shell)），
+   通过设计变量（--ui-*）对齐主题，不修改打包产物本身，便于回退。
+   加载顺序需在主样式之后。
+   ========================================================================== */
+
+/* ---- 报告卡片：中性边框 + 12px 圆角 + 柔和阴影 ---- */
+.demo-insight-shell .ant-card {
+  border: 1px solid var(--ui-border) !important;
+  border-radius: 12px !important;
+  background: var(--ui-surface) !important;
+  box-shadow: var(--ui-shadow-card) !important;
+  overflow: hidden;
+}
+
+/* ---- 卡片头：淡灰底 + 细分隔线，形成 shadcn 仪表盘卡片层次 ---- */
+.demo-insight-shell .ant-card-head {
+  min-height: 44px !important;
+  padding: 10px 16px !important;
+  background: var(--ui-surface-muted) !important;
+  border-bottom: 1px solid var(--ui-border-subtle) !important;
+}
+
+.demo-insight-shell .ant-card-head-title {
+  padding: 0 !important;
+}
+
+.demo-insight-shell .ant-card-head-title > span {
+  font-size: 15px !important;
+  letter-spacing: -0.01em;
+}
+
+.demo-insight-shell .ant-card-head-title > span.inline-flex > span:first-child {
+  font-size: 15px !important;
+}
+
+/* ---- 基础信息定义列表 ---- */
+.demo-insight-shell .insight-kv-row {
+  padding: 11px 16px !important;
+}
+
+.demo-insight-shell .insight-kv-row dd {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- 列表行分割线统一为中性色 ---- */
+.demo-insight-shell .ant-card-body > div {
+  border-bottom-color: var(--ui-border-subtle) !important;
+}
+
+/* ---- 序号徽标：统一为 shadcn Badge 风格（圆角方块） ---- */
+.demo-insight-shell .ant-card-body > div > span.flex.items-center.justify-center.flex-shrink-0 {
+  border-radius: 6px !important;
+  background: var(--ui-muted) !important;
+  color: var(--ui-muted-foreground) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- 内联小标签（分类 / 引用样本 / AI 建议） ---- */
+.demo-insight-shell .inline-flex.items-center.rounded-md {
+  background: var(--ui-muted) !important;
+  color: var(--ui-muted-foreground) !important;
+  border: 1px solid var(--ui-border-subtle);
+  font-weight: 500;
+}
+
+/* ---- 「查看证据」链接按钮 → 蓝色链接 ---- */
+.demo-insight-shell .ant-btn-link,
+.demo-insight-shell .ant-btn-link .anticon {
+  color: #1677ff !important;
+}
+
+.demo-insight-shell .ant-btn-link {
+  height: 24px !important;
+  padding: 0 6px !important;
+  border-radius: var(--ui-radius-control) !important;
+  font-weight: 500 !important;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.demo-insight-shell .ant-btn-link:hover,
+.demo-insight-shell .ant-btn-link:hover .anticon {
+  color: #0958d9 !important;
+}
+
+.demo-insight-shell .ant-btn-link:hover {
+  background: rgba(22, 119, 255, 0.08) !important;
+}
+
+.demo-insight-shell .ant-btn-link:focus-visible {
+  outline: 2px solid rgba(22, 119, 255, 0.5) !important;
+  outline-offset: 2px;
+}
+
+/* ---- 负责人：卡片底部整条灰色 footer（无描边，标题 + 头像组，hover 看详情） ---- */
+.demo-insight-shell .owner-footer {
+  margin: 16px -20px -20px !important;
+  padding: 12px 20px !important;
+  background: var(--ui-surface-muted) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-height: 48px;
+}
+
+.demo-insight-shell .owner-footer-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ui-muted-foreground);
+  white-space: nowrap;
+}
+
+/* ---- 一级分类：shadcn Tabs（muted 容器 + 白色激活项） ---- */
+.demo-insight-shell .demo-insight-pills {
+  gap: 4px !important;
+  padding: 4px !important;
+  background: var(--ui-muted) !important;
+  border: 1px solid var(--ui-border-subtle) !important;
+  border-radius: 10px !important;
+}
+
+.demo-insight-shell .demo-insight-pill {
+  height: 30px !important;
+  padding: 0 12px !important;
+  border: 1px solid transparent !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  color: var(--ui-muted-foreground) !important;
+  line-height: 28px !important;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.demo-insight-shell .demo-insight-pill:hover {
+  background: rgba(10, 10, 10, 0.05) !important;
+  color: var(--ui-foreground) !important;
+}
+
+.demo-insight-shell .demo-insight-pill.is-active {
+  background: var(--ui-surface) !important;
+  border-color: var(--ui-border) !important;
+  color: var(--ui-foreground) !important;
+  box-shadow: var(--ui-shadow-raised) !important;
+  font-weight: 600 !important;
+}
+
+.demo-insight-shell .demo-insight-pill:disabled,
+.demo-insight-shell .demo-insight-pill.is-disabled {
+  opacity: 0.45 !important;
+  color: var(--ui-subtle-foreground) !important;
+}
+
+.demo-insight-shell .demo-insight-pill:focus-visible {
+  outline: 2px solid var(--ui-ring) !important;
+  outline-offset: 1px;
+}
+
+/* ---- 周期选择器：控件圆角对齐 ---- */
+.demo-insight-shell .ant-select .ant-select-selector {
+  border-radius: var(--ui-radius-control) !important;
+}
+
+/* ---- 提示条 ---- */
+.demo-insight-shell .ant-alert {
+  border-radius: 10px !important;
+  border-color: var(--ui-border-subtle) !important;
+}
+
+/* ---- 页面标题字重微调 ---- */
+.demo-insight-shell h2.m-0 {
+  letter-spacing: -0.02em;
+}
+
+/* ---- 页头「刷新报告」主按钮（在 shell 之外，按页面条件命中） ---- */
+body:has(.demo-insight-shell) .ant-btn-primary {
+  border-radius: var(--ui-radius-control) !important;
+  box-shadow: var(--ui-shadow-raised) !important;
+}
+
+body:has(.demo-insight-shell) .ant-btn-primary:hover {
+  box-shadow: 0 1px 3px rgba(10, 10, 10, 0.18) !important;
+}
+
+/* ---- P1：核心问题卡头部，右上操作与标题垂直居中对齐 ---- */
+.demo-insight-shell .insight-panel-main .ant-card-body > .flex.flex-wrap.items-start.justify-between {
+  align-items: center;
+}
+
+/* ---- 单栏全宽：报告基础信息移至最后一行，正文卡片宽度自适应 ---- */
+.demo-insight-shell .insight-panel-body {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 0 !important;
+}
+.demo-insight-shell .insight-panel-main {
+  grid-column: 1 / -1 !important;
+}
+
+/* ---- P2：列表行 hover 浅底（仅带标题的分区卡片） ---- */
+.demo-insight-shell .insight-panel-main .ant-card:has(.ant-card-head) .ant-card-body > div {
+  transition: background-color 0.15s ease;
+}
+.demo-insight-shell .insight-panel-main .ant-card:has(.ant-card-head) .ant-card-body > div:hover {
+  background: var(--ui-surface-muted);
+}
+
+/* ---- P2：一级分类 Tab 横向滚动，保持单排 ---- */
+.demo-insight-shell .demo-insight-pills {
+  flex-wrap: nowrap !important;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-border) transparent;
+}
+.demo-insight-shell .demo-insight-pills > .demo-insight-pill {
+  flex: 0 0 auto;
+}
+.demo-insight-shell .demo-insight-pills::-webkit-scrollbar {
+  height: 5px;
+}
+.demo-insight-shell .demo-insight-pills::-webkit-scrollbar-track {
+  background: transparent;
+}
+.demo-insight-shell .demo-insight-pills::-webkit-scrollbar-thumb {
+  background: var(--ui-border);
+  border-radius: 5px;
+}
+
+/* ---- P2：空状态规范化（tray 图标 + 居中说明） ---- */
+.demo-insight-shell .insight-panel-main .ant-card-body > div.py-5 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 32px 16px !important;
+  text-align: center;
+}
+.demo-insight-shell .insight-panel-main .ant-card-body > div.py-5::before {
+  content: "";
+  width: 40px;
+  height: 40px;
+  opacity: 0.55;
+  background: no-repeat center / contain
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3a3a3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12h-6l-2 3h-4l-2-3H2'/%3E%3Cpath d='M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'/%3E%3C/svg%3E");
+}
+
+/* ---- P2：页头 demo 徽标 → shadcn Badge 风格 ---- */
+body:has(.demo-insight-shell) .demo-badge {
+  height: auto;
+  padding: 2px 8px;
+  border-radius: var(--ui-radius-control);
+  border: 1px solid var(--ui-border-subtle);
+  background: var(--ui-surface-muted);
+  color: var(--ui-muted-foreground);
+  font-size: 12px;
+}
+
+/* ---- 高频反馈点：文案内联 ×N 样本数徽标 + 查看证据置右 ---- */
+.demo-insight-shell .ff-row {
+  align-items: center !important;
+}
+
+.demo-insight-shell .ff-count {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--ui-muted);
+  color: var(--ui-subtle-foreground, #737373);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.demo-insight-shell .ff-action {
+  margin-left: auto;
+}
+
+.demo-insight-shell .ff-action .ant-btn-link {
+  margin-top: 0 !important;
+}
+
+/* ---- 顶部报告概要（原基础信息，参考截图样式） ---- */
+.demo-insight-shell .insight-hero {
+  border: 0;
+  border-radius: 16px;
+  padding: 24px 28px;
+  background: linear-gradient(180deg, #f2f2ff 0%, rgba(242, 242, 255, 0) 60%);
+  box-shadow: 0 0 0 1px #e8e6fa, 0 1px 2px rgba(10, 10, 10, 0.04);
+  margin-bottom: 16px;
+}
+
+.demo-insight-shell .insight-hero-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #66677d;
+  margin-bottom: 12px;
+}
+
+.demo-insight-shell .insight-hero-title {
+  margin: 0 0 14px;
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #121668;
+}
+
+.demo-insight-shell .insight-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.demo-insight-shell .insight-hero-meta-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #66677d;
+}
+
+.demo-insight-shell .insight-hero-dot {
+  color: #c9c8e0;
+}
+
+.demo-insight-shell .insight-hero-meta-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.demo-insight-shell .insight-hero-gen {
+  font-size: 12px;
+  color: #8f90a6;
+}
+
+.demo-insight-shell .insight-hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid #abefc6;
+  background: #ecfdf3;
+  color: #067647;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.demo-insight-shell .insight-hero-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #12b76a;
+}

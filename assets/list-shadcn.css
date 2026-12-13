@@ -1,0 +1,65 @@
+/* ==========================================================================
+   用户评论 / 客服原声 — 按 shadcn/ui 规范优化
+   作用域：包含 .feedback-table-card 的列表页（通过 body:has() 限定）。
+   加载顺序需在主样式之后。
+   ========================================================================== */
+
+/* ---- 表格卡片容器：圆角 / 边框 / 阴影对齐洞察页 ---- */
+body:has(.feedback-table-card) .ui-table-card.feedback-table-card {
+  border: 1px solid var(--ui-border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--ui-shadow-card) !important;
+  overflow: hidden;
+}
+
+/* ---- 表头：muted 底 + muted 文字，去掉列间竖线 ---- */
+body:has(.feedback-table-card) .feedback-table .ant-table-thead > tr > th {
+  background: var(--ui-surface-muted) !important;
+  color: var(--ui-muted-foreground) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  border-bottom: 1px solid var(--ui-border) !important;
+}
+
+body:has(.feedback-table-card) .feedback-table .ant-table-thead > tr > th::before {
+  display: none !important;
+}
+
+/* ---- 行分割线统一中性，行 hover 走 muted ---- */
+body:has(.feedback-table-card) .feedback-table .ant-table-tbody > tr > td {
+  border-bottom: 1px solid var(--ui-border-subtle) !important;
+}
+
+body:has(.feedback-table-card) .feedback-table .ant-table-tbody > tr:hover > td {
+  background: var(--ui-surface-muted) !important;
+}
+
+/* ---- 固定右侧列：柔和投影代替硬分割线 ---- */
+body:has(.feedback-table-card) .feedback-table .ant-table-cell-fix-right {
+  box-shadow: -8px 0 8px -8px rgba(10, 10, 10, 0.06) !important;
+}
+
+/* ---- 分页：清掉 Ant 残留蓝色，统一中性 ---- */
+body:has(.feedback-table-card) .ant-pagination .ant-pagination-item-link,
+body:has(.feedback-table-card) .ant-pagination .ant-pagination-item-ellipsis,
+body:has(.feedback-table-card) .ant-pagination .ant-pagination-item a {
+  color: var(--ui-muted-foreground) !important;
+}
+
+body:has(.feedback-table-card) .ant-pagination .ant-pagination-item-active {
+  border-color: var(--ui-border) !important;
+  background: var(--ui-surface-muted) !important;
+}
+
+body:has(.feedback-table-card) .ant-pagination .ant-pagination-item-active a {
+  color: var(--ui-foreground) !important;
+}
+
+/* ---- 「无效」destructive 文本按钮 ---- */
+body:has(.feedback-table-card) .ant-btn-dangerous {
+  border-radius: var(--ui-radius-control) !important;
+}
+
+body:has(.feedback-table-card) .ant-btn-dangerous:not(:disabled):hover {
+  background: rgba(228, 0, 20, 0.08) !important;
+}
