@@ -259,9 +259,9 @@ body:has(.demo-insight-shell) .ant-btn-primary:hover {
 }
 
 .demo-insight-shell .demo-insight-pill.is-active {
-  background: #fff !important;
-  border-color: rgba(20, 20, 24, 0.055) !important;
-  color: #17171b !important;
+  background: #17171b !important;
+  border-color: #17171b !important;
+  color: #fff !important;
   box-shadow: none !important;
   font-weight: 600 !important;
 }
