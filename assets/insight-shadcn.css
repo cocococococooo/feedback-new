@@ -433,7 +433,7 @@ body:has(.demo-insight-shell) .demo-badge {
 /* ---- 超宽视口：看板与洞察正文限制最大宽度并在右侧主内容区居中 ---- */
 .overview-page-shell > .live-overview {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1366px;
   margin-inline: auto;
 }
 
@@ -445,6 +445,6 @@ body:has(.demo-insight-shell) .demo-badge {
 
 .demo-page:has(.demo-insight-shell) > .demo-insight-shell {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1366px;
   margin-inline: auto;
 }
