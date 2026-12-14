@@ -35,6 +35,7 @@ function enhanceIssue(row, sectionTitle, week, category) {
   const saved = readFollowUps()[key] || {};
   controls = document.createElement("div");
   controls.className = "followup-controls";
+  if (row.classList.contains("ff-row")) controls.classList.add("is-frequent-feedback");
   controls.dataset.followupKey = key;
 
   const status = document.createElement("select");
@@ -50,7 +51,7 @@ function enhanceIssue(row, sectionTitle, week, category) {
   const owner = document.createElement("input");
   owner.type = "text";
   owner.value = saved.owner || "";
-  owner.placeholder = "输入姓名";
+  owner.placeholder = "未分配";
   owner.maxLength = 40;
   owner.setAttribute("aria-label", "负责人");
 

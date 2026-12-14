@@ -451,20 +451,48 @@ body:has(.demo-insight-shell) .demo-badge {
 
 /* ---- 洞察问题的轻量跟进状态与负责人 ---- */
 .demo-insight-shell .followup-controls {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: flex-start;
   flex-wrap: wrap;
-  gap: 6px 10px;
-  margin: 0 16px 8px 42px;
+  gap: 6px 12px;
+  margin: 0;
+  padding: 0 16px 12px 42px;
   color: var(--ui-muted-foreground);
   font-size: 12px;
+}
+
+.demo-insight-shell .ant-card-body > div:has(+ .followup-controls) {
+  padding-bottom: 3px !important;
+  border-bottom: 0 !important;
+}
+
+.demo-insight-shell .followup-controls::after {
+  position: absolute;
+  right: 16px;
+  bottom: 0;
+  left: 42px;
+  border-bottom: 1px solid var(--ui-border-subtle);
+  content: "";
+}
+
+.demo-insight-shell .followup-controls.is-frequent-feedback {
+  padding-left: 16px;
+}
+
+.demo-insight-shell .followup-controls.is-frequent-feedback::after {
+  left: 16px;
+}
+
+.demo-insight-shell .followup-controls:last-child::after {
+  display: none;
 }
 
 .demo-insight-shell .followup-controls label {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   white-space: nowrap;
 }
 
@@ -480,12 +508,12 @@ body:has(.demo-insight-shell) .demo-badge {
 }
 
 .demo-insight-shell .followup-controls select {
-  min-width: 82px;
+  min-width: 90px;
   padding: 0 7px;
 }
 
 .demo-insight-shell .followup-controls input {
-  width: 116px;
+  width: 128px;
   padding: 0 8px;
 }
 
@@ -497,6 +525,14 @@ body:has(.demo-insight-shell) .demo-badge {
 @media (max-width: 720px) {
   .demo-insight-shell .followup-controls {
     justify-content: flex-start;
-    margin-left: 12px;
+    padding-left: 12px;
+  }
+
+  .demo-insight-shell .followup-controls::after {
+    left: 12px;
+  }
+
+  .demo-insight-shell .followup-controls.is-frequent-feedback::after {
+    left: 12px;
   }
 }
