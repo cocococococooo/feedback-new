@@ -147,7 +147,7 @@ function enhanceInsightRows() {
 
     shell.querySelectorAll(".ant-card").forEach((card) => {
       const title = card.querySelector(".ant-card-head-title")?.textContent.trim();
-      if (!["用户共性诉求", "高频反馈点"].includes(title)) return;
+      if (title !== "高频反馈点") return;
       const body = card.querySelector(".ant-card-body");
       if (!body) return;
       [...body.children].forEach((row) => {
