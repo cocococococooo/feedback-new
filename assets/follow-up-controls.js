@@ -31,7 +31,7 @@ function enhanceIssue(row, sectionTitle, week, category) {
   controls.dataset.followupKey = key;
 
   const rosterLabel = shellOwnerLabel(row);
-  const owners = rosterLabel
+  const roster = rosterLabel
     ? rosterLabel.split(/[、,，]/).map((name) => name.trim()).filter(Boolean)
     : [];
 
@@ -45,6 +45,9 @@ function enhanceIssue(row, sectionTitle, week, category) {
   completedTag.className = "followup-completed-tag";
   completedTag.textContent = "已完成";
 
+  const ownerTags = document.createElement("span");
+  ownerTags.className = "followup-owner-tags";
+
   const toggle = document.createElement("button");
   toggle.type = "button";
   toggle.className = "followup-toggle";
@@ -54,15 +57,18 @@ function enhanceIssue(row, sectionTitle, week, category) {
   editor.className = "followup-editor";
   editor.setAttribute("role", "listbox");
   editor.setAttribute("aria-label", "选择负责人");
-  let assignedOwner = saved.owner || "";
-  const ownerOptions = [...new Set(["", ...owners, ...(assignedOwner ? [assignedOwner] : [])])];
 
-  const save = (next = {}) => {
+  let ownerList = Array.isArray(saved.owners)
+    ? saved.owners.filter(Boolean)
+    : saved.owner
+      ? [saved.owner]
+      : [];
+  let isComplete = Boolean(saved.complete);
+  let editIndex = null;
+
+  const persist = () => {
     const all = readFollowUps();
-    all[key] = {
-      owner: next.owner ?? assignedOwner,
-      complete: next.complete ?? Boolean(all[key]?.complete),
-    };
+    all[key] = { owners: [...ownerList], complete: isComplete };
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
     } catch (error) {
@@ -70,48 +76,126 @@ function enhanceIssue(row, sectionTitle, week, category) {
     }
   };
 
-  const updateView = (complete = Boolean(saved.complete), assignedOwner = saved.owner || "") => {
-    row.classList.toggle("is-complete", complete);
-    controls.classList.toggle("is-complete", complete);
-    check.classList.toggle("is-checked", complete);
-    check.setAttribute("aria-checked", String(complete));
-    check.setAttribute("aria-label", complete ? "标记为未完成" : "标记为已完成");
-    toggle.textContent = assignedOwner ? `跟进 · ${assignedOwner}` : "＋ 跟进";
-    completedTag.hidden = !complete;
-    controls.classList.toggle("is-assigned", Boolean(assignedOwner));
-    editor.querySelectorAll(".followup-owner-option").forEach((option) => {
-      option.setAttribute("aria-selected", String(option.dataset.owner === assignedOwner));
+  const chevronMarkup =
+    '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  const setOpen = (isOpen) => {
+    controls.classList.toggle("is-open", isOpen);
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    if (!isOpen) {
+      ownerTags.querySelectorAll(".followup-owner-select").forEach((button) => {
+        button.setAttribute("aria-expanded", "false");
+      });
+    }
+  };
+
+  const closeEditor = () => {
+    editIndex = null;
+    setOpen(false);
+  };
+
+  const renderOwnerTags = () => {
+    ownerTags.textContent = "";
+    ownerTags.hidden = ownerList.length === 0;
+    const open = controls.classList.contains("is-open");
+    ownerList.forEach((name, index) => {
+      const tag = document.createElement("span");
+      tag.className = "followup-owner-tag";
+      const label = document.createElement("span");
+      label.className = "followup-owner-tag-label";
+      label.textContent = name;
+      const select = document.createElement("button");
+      select.type = "button";
+      select.className = "followup-owner-select";
+      select.setAttribute("aria-label", "重新选择负责人");
+      select.setAttribute("aria-haspopup", "listbox");
+      select.setAttribute("aria-expanded", String(open && editIndex === index));
+      select.innerHTML = chevronMarkup;
+      select.addEventListener("click", () => openEditor(index));
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "followup-owner-remove";
+      remove.setAttribute("aria-label", "删除负责人");
+      remove.textContent = "×";
+      remove.addEventListener("click", () => {
+        ownerList.splice(index, 1);
+        persist();
+        updateView();
+        closeEditor();
+      });
+      tag.append(label, select, remove);
+      ownerTags.append(tag);
     });
   };
 
-  ownerOptions.forEach((name) => {
-    const option = document.createElement("button");
-    option.type = "button";
-    option.className = "followup-owner-option";
-    option.setAttribute("role", "option");
-    option.dataset.owner = name;
-    option.textContent = name || "未指派";
-    option.addEventListener("click", () => {
-      assignedOwner = name;
-      save({ owner: assignedOwner });
-      updateView(row.classList.contains("is-complete"), assignedOwner);
-      controls.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
+  const renderEditor = () => {
+    editor.textContent = "";
+    const excluded = editIndex === null
+      ? new Set(ownerList)
+      : new Set(ownerList.filter((_, index) => index !== editIndex));
+    const candidates = [...new Set([...roster, ...ownerList])].filter((name) => !excluded.has(name));
+    if (!candidates.length) {
+      const empty = document.createElement("div");
+      empty.className = "followup-owner-empty";
+      empty.textContent = "暂无可选负责人";
+      editor.append(empty);
+      return;
+    }
+    candidates.forEach((name) => {
+      const option = document.createElement("button");
+      option.type = "button";
+      option.className = "followup-owner-option";
+      option.setAttribute("role", "option");
+      option.dataset.owner = name;
+      option.setAttribute("aria-selected", String(editIndex !== null && ownerList[editIndex] === name));
+      option.textContent = name;
+      option.addEventListener("click", () => {
+        if (editIndex === null) {
+          if (!ownerList.includes(name)) ownerList.push(name);
+        } else {
+          ownerList[editIndex] = name;
+        }
+        persist();
+        updateView();
+        closeEditor();
+      });
+      editor.append(option);
     });
-    editor.append(option);
-  });
+  };
+
+  const openEditor = (index) => {
+    editIndex = index;
+    setOpen(true);
+    renderEditor();
+    renderOwnerTags();
+  };
+
+  const updateView = () => {
+    row.classList.toggle("is-complete", isComplete);
+    controls.classList.toggle("is-complete", isComplete);
+    check.classList.toggle("is-checked", isComplete);
+    check.setAttribute("aria-checked", String(isComplete));
+    check.setAttribute("aria-label", isComplete ? "标记为未完成" : "标记为已完成");
+    toggle.textContent = "＋ 跟进";
+    completedTag.hidden = !isComplete;
+    controls.classList.toggle("is-assigned", ownerList.length > 0);
+    renderOwnerTags();
+  };
 
   check.addEventListener("click", () => {
-    const complete = !row.classList.contains("is-complete");
-    save({ complete });
-    updateView(complete, assignedOwner);
+    isComplete = !isComplete;
+    persist();
+    updateView();
   });
   toggle.addEventListener("click", () => {
-    const isOpen = controls.classList.toggle("is-open");
-    toggle.setAttribute("aria-expanded", String(isOpen));
+    if (controls.classList.contains("is-open") && editIndex === null) {
+      setOpen(false);
+    } else {
+      openEditor(null);
+    }
   });
 
-  controls.append(completedTag, toggle, editor);
+  controls.append(completedTag, ownerTags, toggle, editor);
   row.insertBefore(check, row.firstChild);
   updateView();
   row.insertAdjacentElement("afterend", controls);
@@ -122,6 +206,9 @@ document.addEventListener("pointerdown", (event) => {
     if (controls.contains(event.target)) return;
     controls.classList.remove("is-open");
     controls.querySelector(".followup-toggle")?.setAttribute("aria-expanded", "false");
+    controls.querySelectorAll(".followup-owner-select").forEach((button) => {
+      button.setAttribute("aria-expanded", "false");
+    });
   });
 });
 
@@ -130,6 +217,9 @@ document.addEventListener("keydown", (event) => {
   document.querySelectorAll(".followup-controls.is-open").forEach((controls) => {
     controls.classList.remove("is-open");
     controls.querySelector(".followup-toggle")?.setAttribute("aria-expanded", "false");
+    controls.querySelectorAll(".followup-owner-select").forEach((button) => {
+      button.setAttribute("aria-expanded", "false");
+    });
   });
 });
 

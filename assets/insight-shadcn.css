@@ -579,6 +579,102 @@ body:has(.demo-insight-shell) .demo-badge {
   display: none;
 }
 
+.demo-insight-shell .followup-owner-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 20px;
+  padding: 0 4px 0 8px;
+  border: 1px solid var(--ui-border);
+  border-radius: 999px;
+  background: var(--ui-muted);
+  color: var(--ui-foreground);
+  font-size: 11px;
+  line-height: 18px;
+}
+
+.demo-insight-shell .followup-owner-tag[hidden] {
+  display: none;
+}
+
+.demo-insight-shell .followup-owner-select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ui-subtle-foreground);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.demo-insight-shell .followup-owner-select svg {
+  transition: transform 0.15s ease;
+}
+
+.demo-insight-shell .followup-owner-select:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--ui-foreground);
+}
+
+.demo-insight-shell .followup-owner-select:focus-visible {
+  outline: 2px solid var(--ui-ring);
+  outline-offset: 1px;
+}
+
+.demo-insight-shell .followup-controls.is-open .followup-owner-select[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.demo-insight-shell .followup-owner-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.demo-insight-shell .followup-owner-tags[hidden] {
+  display: none;
+}
+
+.demo-insight-shell .followup-owner-empty {
+  padding: 6px 8px;
+  color: var(--ui-subtle-foreground);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.demo-insight-shell .followup-owner-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ui-subtle-foreground);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.demo-insight-shell .followup-owner-remove:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--ui-foreground);
+}
+
+.demo-insight-shell .followup-owner-remove:focus-visible {
+  outline: 2px solid var(--ui-ring);
+  outline-offset: 1px;
+}
+
 .demo-insight-shell .followup-editor {
   position: absolute;
   z-index: 20;
