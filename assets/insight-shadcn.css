@@ -457,9 +457,58 @@ body:has(.demo-insight-shell) .demo-badge {
   flex-wrap: wrap;
   gap: 8px;
   margin: 0;
-  padding: 1px 16px 12px 42px;
+  padding: 1px 16px 12px 80px;
   color: var(--ui-muted-foreground);
   font-size: 12px;
+}
+
+.demo-insight-shell .followup-check {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 18px;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 1.5px solid #b8b8b8;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.demo-insight-shell .followup-check:hover {
+  border-color: #525252;
+}
+
+.demo-insight-shell .followup-check.is-checked {
+  border-color: #737373;
+  background: #737373;
+}
+
+.demo-insight-shell .followup-check.is-checked::after {
+  width: 4px;
+  height: 8px;
+  margin-top: -2px;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.demo-insight-shell .ant-card-body > div.is-complete .min-w-0 {
+  color: #9a9a9a !important;
+}
+
+.demo-insight-shell .ant-card-body > div.is-complete .ant-btn-link {
+  color: #a3a3a3 !important;
+}
+
+.demo-insight-shell .ant-card-body > div.is-complete > span.flex.items-center.justify-center {
+  background: #f5f5f5 !important;
+  color: #a3a3a3 !important;
 }
 
 .demo-insight-shell .ant-card-body > div:has(+ .followup-controls) {
@@ -471,17 +520,17 @@ body:has(.demo-insight-shell) .demo-badge {
   position: absolute;
   right: 16px;
   bottom: 0;
-  left: 42px;
+  left: 80px;
   border-bottom: 1px solid var(--ui-border-subtle);
   content: "";
 }
 
 .demo-insight-shell .followup-controls.is-frequent-feedback {
-  padding-left: 16px;
+  padding-left: 46px;
 }
 
 .demo-insight-shell .followup-controls.is-frequent-feedback::after {
-  left: 16px;
+  left: 46px;
 }
 
 .demo-insight-shell .followup-controls:last-child::after {
@@ -489,7 +538,7 @@ body:has(.demo-insight-shell) .demo-badge {
 }
 
 .demo-insight-shell .followup-toggle,
-.demo-insight-shell .followup-done {
+.demo-insight-shell .followup-cancel {
   padding: 0;
   border: 0;
   background: transparent;
@@ -500,34 +549,43 @@ body:has(.demo-insight-shell) .demo-badge {
 }
 
 .demo-insight-shell .followup-toggle:hover,
-.demo-insight-shell .followup-done:hover {
+.demo-insight-shell .followup-cancel:hover {
   color: #536b91;
 }
 
-.demo-insight-shell .followup-controls.has-value .followup-toggle {
+.demo-insight-shell .followup-controls.is-assigned .followup-toggle {
   color: var(--ui-subtle-foreground);
+}
+
+.demo-insight-shell .followup-completed-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 19px;
+  padding: 0 7px;
+  border: 1px solid #dcefe2;
+  border-radius: 999px;
+  background: #f2faf4;
+  color: #548263;
+  font-size: 11px;
+  line-height: 17px;
+}
+
+.demo-insight-shell .followup-completed-tag[hidden] {
+  display: none;
 }
 
 .demo-insight-shell .followup-editor {
   display: none;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px 10px;
+  gap: 6px;
 }
 
 .demo-insight-shell .followup-controls.is-open .followup-editor {
   display: inline-flex;
 }
 
-.demo-insight-shell .followup-editor label {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  white-space: nowrap;
-}
-
-.demo-insight-shell .followup-controls select,
-.demo-insight-shell .followup-controls input {
+.demo-insight-shell .followup-owner-select {
   box-sizing: border-box;
   height: 26px;
   border: 1px solid var(--ui-border);
@@ -535,32 +593,28 @@ body:has(.demo-insight-shell) .demo-badge {
   background: var(--ui-surface);
   color: var(--ui-foreground);
   font: inherit;
-}
-
-.demo-insight-shell .followup-controls select {
-  min-width: 90px;
+  min-width: 116px;
   padding: 0 7px;
 }
 
-.demo-insight-shell .followup-controls input {
-  width: 116px;
-  padding: 0 8px;
-}
-
-.demo-insight-shell .followup-done {
+.demo-insight-shell .followup-cancel {
   color: var(--ui-subtle-foreground);
 }
 
 @media (max-width: 720px) {
   .demo-insight-shell .followup-controls {
-    padding-left: 12px;
+    padding-left: 56px;
   }
 
   .demo-insight-shell .followup-controls::after {
-    left: 12px;
+    left: 56px;
   }
 
   .demo-insight-shell .followup-controls.is-frequent-feedback::after {
-    left: 12px;
+    left: 46px;
+  }
+
+  .demo-insight-shell .followup-controls.is-frequent-feedback {
+    padding-left: 46px;
   }
 }

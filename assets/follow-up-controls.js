@@ -1,6 +1,4 @@
 const STORAGE_KEY = "feedback-insight-followups-v1";
-const STATUS_OPTIONS = ["待处理", "处理中", "已解决"];
-
 function readFollowUps() {
   try {
     return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
@@ -13,12 +11,6 @@ function issueText(row) {
   const copy = row.cloneNode(true);
   copy.querySelectorAll("button, .ff-count, .followup-controls").forEach((node) => node.remove());
   return copy.textContent.replace(/\s+/g, " ").trim();
-}
-
-function makeControl(labelText, control) {
-  const label = document.createElement("label");
-  label.append(document.createTextNode(labelText), control);
-  return label;
 }
 
 function enhanceIssue(row, sectionTitle, week, category) {
@@ -38,6 +30,21 @@ function enhanceIssue(row, sectionTitle, week, category) {
   if (row.classList.contains("ff-row")) controls.classList.add("is-frequent-feedback");
   controls.dataset.followupKey = key;
 
+  const rosterLabel = shellOwnerLabel(row);
+  const owners = rosterLabel
+    ? rosterLabel.split(/[、,，]/).map((name) => name.trim()).filter(Boolean)
+    : [];
+
+  const check = document.createElement("button");
+  check.type = "button";
+  check.className = "followup-check";
+  check.setAttribute("role", "checkbox");
+  check.setAttribute("aria-checked", String(Boolean(saved.complete)));
+
+  const completedTag = document.createElement("span");
+  completedTag.className = "followup-completed-tag";
+  completedTag.textContent = "已完成";
+
   const toggle = document.createElement("button");
   toggle.type = "button";
   toggle.className = "followup-toggle";
@@ -46,71 +53,91 @@ function enhanceIssue(row, sectionTitle, week, category) {
   const editor = document.createElement("div");
   editor.className = "followup-editor";
 
-  const status = document.createElement("select");
-  status.setAttribute("aria-label", "跟进状态");
+  const owner = document.createElement("select");
+  owner.className = "followup-owner-select";
+  owner.setAttribute("aria-label", "指派负责人");
   const unset = document.createElement("option");
   unset.value = "";
-  unset.textContent = "未设置";
-  status.append(unset);
-  STATUS_OPTIONS.forEach((value) => {
+  unset.textContent = "选择负责人";
+  owner.append(unset);
+  owners.forEach((name) => {
     const option = document.createElement("option");
-    option.value = value;
-    option.textContent = value;
-    status.append(option);
+    option.value = name;
+    option.textContent = name;
+    owner.append(option);
   });
-  status.value = STATUS_OPTIONS.includes(saved.status) ? saved.status : "";
+  if (saved.owner && !owners.includes(saved.owner)) {
+    const option = document.createElement("option");
+    option.value = saved.owner;
+    option.textContent = saved.owner;
+    owner.append(option);
+  }
+  owner.value = owners.includes(saved.owner) ? saved.owner : "";
+  if (saved.owner && !owners.includes(saved.owner)) owner.value = saved.owner;
 
-  const owner = document.createElement("input");
-  owner.type = "text";
-  owner.value = saved.owner || "";
-  owner.placeholder = "填写姓名";
-  owner.maxLength = 40;
-  owner.setAttribute("aria-label", "负责人");
+  const cancel = document.createElement("button");
+  cancel.type = "button";
+  cancel.className = "followup-cancel";
+  cancel.textContent = "取消";
 
-  const done = document.createElement("button");
-  done.type = "button";
-  done.className = "followup-done";
-  done.textContent = "完成";
-
-  const updateSummary = () => {
-    const parts = [status.value, owner.value.trim()].filter(Boolean);
-    toggle.textContent = parts.length ? `跟进 · ${parts.join(" · ")}` : "＋ 跟进";
-    controls.classList.toggle("has-value", parts.length > 0);
-  };
-
-  const save = () => {
+  const save = (next = {}) => {
     const all = readFollowUps();
-    all[key] = { status: status.value, owner: owner.value.trim() };
+    all[key] = {
+      owner: next.owner ?? owner.value,
+      complete: next.complete ?? Boolean(all[key]?.complete),
+    };
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
-      updateSummary();
     } catch (error) {
       console.warn("Unable to save insight follow-up locally.", error);
     }
   };
 
-  status.addEventListener("change", save);
-  owner.addEventListener("input", save);
-  owner.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") owner.blur();
+  const updateView = (complete = Boolean(saved.complete), assignedOwner = saved.owner || "") => {
+    row.classList.toggle("is-complete", complete);
+    controls.classList.toggle("is-complete", complete);
+    controls.classList.toggle("is-assigned", Boolean(assignedOwner));
+    check.classList.toggle("is-checked", complete);
+    check.setAttribute("aria-checked", String(complete));
+    check.setAttribute("aria-label", complete ? "标记为未完成" : "标记为已完成");
+    toggle.textContent = assignedOwner ? `跟进 · ${assignedOwner}` : "＋ 跟进";
+    completedTag.hidden = !complete;
+  };
+
+  check.addEventListener("click", () => {
+    const complete = !row.classList.contains("is-complete");
+    save({ complete });
+    updateView(complete, owner.value);
   });
   toggle.addEventListener("click", () => {
     const isOpen = controls.classList.toggle("is-open");
     toggle.setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) owner.focus();
   });
-  done.addEventListener("click", () => {
+  owner.addEventListener("change", () => {
+    save({ owner: owner.value });
+    updateView(row.classList.contains("is-complete"), owner.value);
+    controls.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+  });
+  cancel.addEventListener("click", () => {
+    owner.value = saved.owner || "";
     controls.classList.remove("is-open");
     toggle.setAttribute("aria-expanded", "false");
   });
 
-  editor.append(
-    makeControl("状态", status),
-    makeControl("负责人", owner),
-    done,
-  );
-  controls.append(toggle, editor);
-  updateSummary();
+  editor.append(owner, cancel);
+  controls.append(completedTag, toggle, editor);
+  row.insertBefore(check, row.firstChild);
+  updateView();
   row.insertAdjacentElement("afterend", controls);
+}
+
+function shellOwnerLabel(row) {
+  return row.closest(".demo-insight-shell")
+    ?.querySelector(".owner-footer button[aria-label]")
+    ?.getAttribute("aria-label")
+    ?.match(/负责人：(.+?)[，,]/)?.[1] || "";
 }
 
 function enhanceInsightRows() {
