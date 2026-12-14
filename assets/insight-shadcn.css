@@ -449,6 +449,64 @@ body:has(.demo-insight-shell) .demo-badge {
   margin-inline: auto;
 }
 
+/* ---- 高频反馈点：负责人筛选与汇总 ---- */
+.demo-insight-shell .followup-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.demo-insight-shell .followup-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--ui-border);
+  border-radius: 999px;
+  background: var(--ui-surface);
+  color: var(--ui-muted-foreground);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.demo-insight-shell .followup-filter-chip:hover {
+  background: var(--ui-muted);
+  color: var(--ui-foreground);
+}
+
+.demo-insight-shell .followup-filter-chip.is-active {
+  border-color: #17171b;
+  background: #17171b;
+  color: #fff;
+}
+
+.demo-insight-shell .followup-filter-count {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.72;
+}
+
+.demo-insight-shell .followup-filter-chip:focus-visible {
+  outline: 2px solid var(--ui-ring);
+  outline-offset: 1px;
+}
+
+.demo-insight-shell .ant-card-body.is-filter-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.demo-insight-shell .followup-filter-empty {
+  color: var(--ui-muted-foreground);
+  font-size: 13px;
+}
+
 /* ---- 展开负责人下拉时，提升所在卡片层级，避免被后续卡片遮挡或裁剪 ---- */
 .demo-insight-shell .ant-card:has(.followup-controls.is-open) {
   position: relative;

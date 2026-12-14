@@ -7,6 +7,179 @@ function readFollowUps() {
   }
 }
 
+const shellFilters = new WeakMap();
+const filterRefreshQueue = new WeakSet();
+const cardBodyHeights = new WeakMap();
+
+function getFilterState(shell) {
+  if (!shellFilters.has(shell)) shellFilters.set(shell, { type: "all", owner: "" });
+  return shellFilters.get(shell);
+}
+
+function currentUserName() {
+  const avatar = document.querySelector("aside .ant-avatar-image");
+  return avatar?.nextElementSibling?.querySelector("span")?.textContent.trim() || "";
+}
+
+function isSamePerson(a, b) {
+  if (!a || !b) return false;
+  return a === b || a.startsWith(b) || b.startsWith(a);
+}
+
+function frequentFeedbackCard(shell) {
+  return [...shell.querySelectorAll(".ant-card")].find(
+    (card) => card.querySelector(".ant-card-head-title")?.textContent.trim() === "高频反馈点",
+  );
+}
+
+function ensureFilterBar(card, shell, userName) {
+  const signature = userName ? "me" : "";
+  const headWrapper = card.querySelector(".ant-card-head-wrapper");
+  let bar = card.querySelector(".followup-filter-bar");
+  if (bar && bar.dataset.signature === signature) {
+    if (headWrapper && bar.parentElement !== headWrapper) headWrapper.append(bar);
+    return bar;
+  }
+  bar?.remove();
+
+  bar = document.createElement("div");
+  bar.className = "followup-filter-bar";
+  bar.dataset.signature = signature;
+
+  const addChip = (text, filter) => {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "followup-filter-chip";
+    chip.dataset.filter = filter;
+    chip.setAttribute("aria-pressed", "false");
+    const textNode = document.createElement("span");
+    textNode.textContent = text;
+    const count = document.createElement("span");
+    count.className = "followup-filter-count";
+    count.textContent = "0";
+    chip.append(textNode, count);
+    bar.append(chip);
+    return chip;
+  };
+
+  addChip("全部", "all");
+  if (userName) addChip("我负责的", "me");
+
+  bar.addEventListener("click", (event) => {
+    const chip = event.target.closest(".followup-filter-chip");
+    if (!chip || !bar.contains(chip)) return;
+    const state = getFilterState(shell);
+    const filter = chip.dataset.filter;
+    if (filter === "me" || filter === "all") {
+      state.type = filter;
+      state.owner = "";
+    }
+    updateActiveFilterChips(bar, state);
+    refreshShellFilters(shell);
+  });
+
+  if (headWrapper) headWrapper.append(bar);
+  else {
+    const body = card.querySelector(".ant-card-body");
+    if (body) card.insertBefore(bar, body);
+    else card.append(bar);
+  }
+  return bar;
+}
+
+function updateActiveFilterChips(bar, state) {
+  const active = state.type;
+  bar.querySelectorAll(".followup-filter-chip").forEach((chip) => {
+    const isActive = chip.dataset.filter === active;
+    if (chip.classList.contains("is-active") !== isActive) chip.classList.toggle("is-active", isActive);
+    const pressed = String(isActive);
+    if (chip.getAttribute("aria-pressed") !== pressed) chip.setAttribute("aria-pressed", pressed);
+  });
+}
+
+function rowMatchesFilter(state, owners, userName) {
+  if (state.type === "me") return owners.some((owner) => isSamePerson(owner, userName));
+  return true;
+}
+
+function refreshShellFilters(shell) {
+  if (!shell) return;
+  const card = frequentFeedbackCard(shell);
+  if (!card) return;
+  const rows = [...card.querySelectorAll(".ant-card-body > .ff-row")];
+  const userName = currentUserName();
+  const state = getFilterState(shell);
+  const body = card.querySelector(".ant-card-body");
+
+  if (body && state.type === "all") {
+    body.classList.remove("is-filter-empty");
+    body.style.minHeight = "";
+  }
+
+  let mine = 0;
+  const rowData = rows.map((row) => {
+    const controls = row.nextElementSibling?.classList.contains("followup-controls")
+      ? row.nextElementSibling
+      : null;
+    const owners = controls
+      ? [...controls.querySelectorAll(".followup-owner-tag-label")].map((tag) => tag.textContent.trim()).filter(Boolean)
+      : [];
+    if (owners.some((owner) => isSamePerson(owner, userName))) mine += 1;
+    return { row, controls, owners };
+  });
+
+  const bar = ensureFilterBar(card, shell, userName);
+
+  bar.querySelectorAll(".followup-filter-chip").forEach((chip) => {
+    const count = chip.dataset.filter === "me" ? mine : rows.length;
+    const countEl = chip.querySelector(".followup-filter-count");
+    const next = String(count);
+    if (countEl && countEl.textContent !== next) countEl.textContent = next;
+  });
+
+  updateActiveFilterChips(bar, state);
+
+  let visible = 0;
+  rowData.forEach(({ row, controls, owners }) => {
+    const match = rowMatchesFilter(state, owners, userName);
+    if (match) visible += 1;
+    const display = match ? "" : "none";
+    if (row.style.display !== display) row.style.display = display;
+    if (controls && controls.style.display !== display) controls.style.display = display;
+  });
+
+  if (body) {
+    let empty = body.querySelector(":scope > .followup-filter-empty");
+    const isEmpty = state.type === "me" && visible === 0;
+    if (isEmpty) {
+      if (!empty) {
+        empty = document.createElement("div");
+        empty.className = "followup-filter-empty";
+        body.append(empty);
+      }
+      const emptyText = "暂无我负责的反馈";
+      if (empty.textContent !== emptyText) empty.textContent = emptyText;
+      const fixedHeight = cardBodyHeights.get(card);
+      body.style.minHeight = fixedHeight ? `${fixedHeight}px` : "";
+      body.classList.add("is-filter-empty");
+    } else {
+      empty?.remove();
+      body.style.minHeight = "";
+      body.classList.remove("is-filter-empty");
+    }
+    if (state.type === "all") cardBodyHeights.set(card, body.offsetHeight);
+  }
+}
+
+function scheduleFilterRefresh(shell) {
+  if (!shell || filterRefreshQueue.has(shell)) return;
+  filterRefreshQueue.add(shell);
+  queueMicrotask(() => {
+    filterRefreshQueue.delete(shell);
+    refreshShellFilters(shell);
+  });
+}
+
 function issueText(row) {
   const copy = row.cloneNode(true);
   copy.querySelectorAll("button, .ff-count, .followup-controls").forEach((node) => node.remove());
@@ -182,6 +355,7 @@ function enhanceIssue(row, sectionTitle, week, category) {
     completedTag.hidden = !isComplete;
     controls.classList.toggle("is-assigned", ownerList.length > 0);
     renderOwnerTags();
+    scheduleFilterRefresh(row.closest(".demo-insight-shell"));
   };
 
   check.addEventListener("click", () => {
@@ -269,6 +443,8 @@ function enhanceInsightRows() {
         enhanceIssue(row, title, week, category);
       });
     });
+
+    refreshShellFilters(shell);
   });
 }
 
