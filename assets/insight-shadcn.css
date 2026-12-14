@@ -8,10 +8,10 @@
 /* 对齐 shadcn-ui-kit 圆角阶梯（--radius: 0.45rem → 2xl/3xl/4xl）与阴影 */
 body:has(.demo-insight-shell) {
   --ui-radius-card: 23.2px;
-  --ui-radius-control: 19.2px;
-  --ui-radius-sm: 15.2px;
+  --ui-radius-control: 8px;
+  --ui-radius-sm: 8px;
   --ui-radius-xs: 5.2px;
-  --ui-radius-xl: 11.2px;
+  --ui-radius-xl: 8px;
   --ui-shadow-card: none;
   --ui-shadow-raised: 0 1px 3px rgba(10, 10, 10, 0.12), 0 1px 2px rgba(10, 10, 10, 0.08);
   --ui-ease: cubic-bezier(0.4, 0, 0.2, 1);
@@ -181,16 +181,16 @@ aside nav .sidenav-item {
 }
 
 /* ---- 周期选择器：控件圆角对齐 ---- */
-.demo-insight-shell .ant-select .ant-select-selector {
-  border-radius: var(--ui-radius-control) !important;
+body:has(.demo-insight-shell) .ant-select .ant-select-selector {
+  border-radius: 8px !important;
 }
 
-.demo-insight-shell .ant-select-dropdown {
-  border-radius: var(--ui-radius-control) !important;
+body:has(.demo-insight-shell) .ant-select-dropdown {
+  border-radius: 8px !important;
 }
 
-.demo-insight-shell .ant-select-item {
-  border-radius: var(--ui-radius-sm) !important;
+body:has(.demo-insight-shell) .ant-select-item {
+  border-radius: 8px !important;
 }
 
 /* ---- 提示条 ---- */
@@ -245,9 +245,9 @@ body:has(.demo-insight-shell) .ant-btn:focus-visible {
 }
 
 /* ---- 页头「刷新报告」主按钮（在 shell 之外，按页面条件命中） ---- */
-/* ---- 主按钮：所有页面统一胶囊圆角，尺寸走 antd 默认 ---- */
+/* ---- 主按钮：统一 8px 圆角，尺寸走 antd 默认 ---- */
 .ant-btn-primary {
-  border-radius: 19.2px !important;
+  border-radius: 8px !important;
 }
 
 /* ---- P1：核心问题卡头部，右上操作与标题垂直居中对齐 ---- */
@@ -301,6 +301,7 @@ body:has(.demo-insight-shell) .ant-btn:focus-visible {
   border: 1px solid rgba(20, 20, 24, 0.06) !important;
   border-radius: 999px !important;
   box-shadow: none;
+  margin-bottom: 16px !important;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -425,7 +426,7 @@ body:has(.demo-insight-shell) .demo-badge {
   padding: 24px;
   background: linear-gradient(180deg, #f2f2ff 0%, rgba(242, 242, 255, 0) 60%);
   box-shadow: 0 0 0 1px #e8e6fa, 0 1px 2px rgba(10, 10, 10, 0.04);
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 .demo-insight-shell .insight-hero-eyebrow {

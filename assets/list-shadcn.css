@@ -7,10 +7,10 @@
 /* 对齐 shadcn-ui-kit 圆角阶梯（--radius: 0.45rem → 2xl/3xl/4xl）与阴影 */
 body:has(.feedback-table-card) {
   --ui-radius-card: 23.2px;
-  --ui-radius-control: 19.2px;
-  --ui-radius-sm: 15.2px;
+  --ui-radius-control: 8px;
+  --ui-radius-sm: 8px;
   --ui-radius-xs: 5.2px;
-  --ui-radius-xl: 11.2px;
+  --ui-radius-xl: 8px;
   --ui-shadow-card: none;
   --ui-shadow-raised: 0 1px 3px rgba(10, 10, 10, 0.12), 0 1px 2px rgba(10, 10, 10, 0.08);
   --ui-ease: cubic-bezier(0.4, 0, 0.2, 1);
@@ -118,7 +118,8 @@ body:has(.feedback-table-card) .ant-picker-cell-inner {
   border-radius: var(--ui-radius-sm) !important;
 }
 
-body:has(.feedback-table-card) .ant-btn:not(.ant-btn-circle):not(.ant-btn-round) {
+body:has(.feedback-table-card) .ant-btn:not(.ant-btn-circle):not(.ant-btn-round),
+body:has(.feedback-table-card) .feedback-sort-header {
   border-radius: var(--ui-radius-control) !important;
 }
 
