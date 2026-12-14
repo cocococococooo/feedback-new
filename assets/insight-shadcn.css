@@ -448,3 +448,55 @@ body:has(.demo-insight-shell) .demo-badge {
   max-width: 1366px;
   margin-inline: auto;
 }
+
+/* ---- 洞察问题的轻量跟进状态与负责人 ---- */
+.demo-insight-shell .followup-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 0 16px 8px 42px;
+  color: var(--ui-muted-foreground);
+  font-size: 12px;
+}
+
+.demo-insight-shell .followup-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.demo-insight-shell .followup-controls select,
+.demo-insight-shell .followup-controls input {
+  box-sizing: border-box;
+  height: 28px;
+  border: 1px solid var(--ui-border);
+  border-radius: 7px;
+  background: var(--ui-surface);
+  color: var(--ui-foreground);
+  font: inherit;
+}
+
+.demo-insight-shell .followup-controls select {
+  min-width: 82px;
+  padding: 0 7px;
+}
+
+.demo-insight-shell .followup-controls input {
+  width: 116px;
+  padding: 0 8px;
+}
+
+.demo-insight-shell .followup-local-hint {
+  color: var(--ui-subtle-foreground);
+  font-size: 11px;
+}
+
+@media (max-width: 720px) {
+  .demo-insight-shell .followup-controls {
+    justify-content: flex-start;
+    margin-left: 12px;
+  }
+}
