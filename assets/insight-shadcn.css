@@ -5,10 +5,32 @@
    加载顺序需在主样式之后。
    ========================================================================== */
 
-/* ---- 报告卡片：中性边框 + 12px 圆角 + 柔和阴影 ---- */
+/* 对齐 shadcn-ui-kit 圆角阶梯（--radius: 0.45rem → 2xl/3xl/4xl）与阴影 */
+body:has(.demo-insight-shell) {
+  --ui-radius-card: 23.2px;
+  --ui-radius-control: 19.2px;
+  --ui-radius-sm: 15.2px;
+  --ui-radius-xs: 5.2px;
+  --ui-radius-xl: 11.2px;
+  --ui-shadow-card: none;
+  --ui-shadow-raised: 0 1px 3px rgba(10, 10, 10, 0.12), 0 1px 2px rgba(10, 10, 10, 0.08);
+  --ui-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---- 侧边栏 Logo：保持直角 ---- */
+aside img[alt="快影"] {
+  border-radius: 0 !important;
+}
+
+/* ---- 侧边栏导航项：统一 8px 圆角 ---- */
+aside nav .sidenav-item {
+  border-radius: 8px !important;
+}
+
+/* ---- 报告卡片：中性边框 + 4xl 圆角 + 柔和阴影 ---- */
 .demo-insight-shell .ant-card {
   border: 1px solid var(--ui-border) !important;
-  border-radius: 12px !important;
+  border-radius: var(--ui-radius-card) !important;
   background: var(--ui-surface) !important;
   box-shadow: var(--ui-shadow-card) !important;
   overflow: hidden;
@@ -16,8 +38,8 @@
 
 /* ---- 卡片头：淡灰底 + 细分隔线，形成 shadcn 仪表盘卡片层次 ---- */
 .demo-insight-shell .ant-card-head {
-  min-height: 44px !important;
-  padding: 10px 16px !important;
+  min-height: 48px !important;
+  padding: 0 24px !important;
   background: var(--ui-surface-muted) !important;
   border-bottom: 1px solid var(--ui-border-subtle) !important;
 }
@@ -27,17 +49,18 @@
 }
 
 .demo-insight-shell .ant-card-head-title > span {
-  font-size: 15px !important;
-  letter-spacing: -0.01em;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.025em;
 }
 
 .demo-insight-shell .ant-card-head-title > span.inline-flex > span:first-child {
-  font-size: 15px !important;
+  font-size: 16px !important;
 }
 
 /* ---- 基础信息定义列表 ---- */
 .demo-insight-shell .insight-kv-row {
-  padding: 11px 16px !important;
+  padding: 12px 16px !important;
 }
 
 .demo-insight-shell .insight-kv-row dd {
@@ -51,7 +74,7 @@
 
 /* ---- 序号徽标：统一为 shadcn Badge 风格（圆角方块） ---- */
 .demo-insight-shell .ant-card-body > div > span.flex.items-center.justify-center.flex-shrink-0 {
-  border-radius: 6px !important;
+  border-radius: var(--ui-radius-xs) !important;
   background: var(--ui-muted) !important;
   color: var(--ui-muted-foreground) !important;
   font-variant-numeric: tabular-nums;
@@ -73,10 +96,10 @@
 
 .demo-insight-shell .ant-btn-link {
   height: 24px !important;
-  padding: 0 6px !important;
+  padding: 0 8px !important;
   border-radius: var(--ui-radius-control) !important;
   font-weight: 500 !important;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 150ms var(--ui-ease), color 150ms var(--ui-ease);
 }
 
 .demo-insight-shell .ant-btn-link:hover,
@@ -89,20 +112,20 @@
 }
 
 .demo-insight-shell .ant-btn-link:focus-visible {
-  outline: 2px solid rgba(22, 119, 255, 0.5) !important;
-  outline-offset: 2px;
+  outline: 3px solid rgba(22, 119, 255, 0.5) !important;
+  outline-offset: 0;
 }
 
 /* ---- 负责人：卡片底部整条灰色 footer（无描边，标题 + 头像组，hover 看详情） ---- */
 .demo-insight-shell .owner-footer {
-  margin: 16px -20px -20px !important;
+  margin: 24px -20px -20px !important;
   padding: 12px 20px !important;
   background: var(--ui-surface-muted) !important;
   border: 0 !important;
   border-radius: 0 !important;
   display: flex !important;
   align-items: center !important;
-  gap: 10px !important;
+  gap: 8px !important;
   min-height: 48px;
 }
 
@@ -119,18 +142,18 @@
   padding: 4px !important;
   background: var(--ui-muted) !important;
   border: 1px solid var(--ui-border-subtle) !important;
-  border-radius: 10px !important;
+  border-radius: 999px !important;
 }
 
 .demo-insight-shell .demo-insight-pill {
-  height: 30px !important;
+  height: 28px !important;
   padding: 0 12px !important;
   border: 1px solid transparent !important;
-  border-radius: 7px !important;
+  border-radius: 999px !important;
   background: transparent !important;
   color: var(--ui-muted-foreground) !important;
-  line-height: 28px !important;
-  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  line-height: 26px !important;
+  transition: background-color 150ms var(--ui-ease), color 150ms var(--ui-ease), box-shadow 150ms var(--ui-ease);
 }
 
 .demo-insight-shell .demo-insight-pill:hover {
@@ -153,8 +176,8 @@
 }
 
 .demo-insight-shell .demo-insight-pill:focus-visible {
-  outline: 2px solid var(--ui-ring) !important;
-  outline-offset: 1px;
+  outline: 3px solid color-mix(in srgb, var(--ui-ring) 30%, transparent) !important;
+  outline-offset: 0;
 }
 
 /* ---- 周期选择器：控件圆角对齐 ---- */
@@ -162,10 +185,58 @@
   border-radius: var(--ui-radius-control) !important;
 }
 
+.demo-insight-shell .ant-select-dropdown {
+  border-radius: var(--ui-radius-control) !important;
+}
+
+.demo-insight-shell .ant-select-item {
+  border-radius: var(--ui-radius-sm) !important;
+}
+
 /* ---- 提示条 ---- */
 .demo-insight-shell .ant-alert {
-  border-radius: 10px !important;
+  border-radius: var(--ui-radius-control) !important;
   border-color: var(--ui-border-subtle) !important;
+}
+
+/* ---- 浮层 / 提示 / 控件兜底：对齐 kit popover 与按钮圆角 ---- */
+body:has(.demo-insight-shell) .ant-tooltip-inner {
+  padding: 6px 12px !important;
+  border-radius: var(--ui-radius-xl) !important;
+  font-size: 12px;
+  box-shadow: 0 10px 15px -3px rgba(10, 10, 10, 0.1), 0 4px 6px -4px rgba(10, 10, 10, 0.1);
+}
+
+body:has(.demo-insight-shell) .ant-popover-inner,
+body:has(.demo-insight-shell) .ant-modal-content,
+body:has(.demo-insight-shell) .ant-message-notice-content,
+body:has(.demo-insight-shell) .ant-notification-notice,
+body:has(.demo-insight-shell) .ant-dropdown-menu {
+  border-radius: var(--ui-radius-control) !important;
+  box-shadow: 0 10px 15px -3px rgba(10, 10, 10, 0.1), 0 4px 6px -4px rgba(10, 10, 10, 0.1) !important;
+}
+
+body:has(.demo-insight-shell) .ant-dropdown-menu-item,
+body:has(.demo-insight-shell) .ant-select-item,
+body:has(.demo-insight-shell) .ant-picker-cell-inner {
+  border-radius: var(--ui-radius-sm) !important;
+}
+
+body:has(.demo-insight-shell) .ant-btn:not(.ant-btn-circle):not(.ant-btn-round) {
+  border-radius: var(--ui-radius-control) !important;
+}
+
+body:has(.demo-insight-shell) .ant-tag {
+  border-radius: 999px !important;
+}
+
+body:has(.demo-insight-shell) .ant-checkbox-inner {
+  border-radius: var(--ui-radius-xs) !important;
+}
+
+body:has(.demo-insight-shell) .ant-btn:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ui-ring) 30%, transparent) !important;
+  outline-offset: 0;
 }
 
 /* ---- 页面标题字重微调 ---- */
@@ -174,13 +245,9 @@
 }
 
 /* ---- 页头「刷新报告」主按钮（在 shell 之外，按页面条件命中） ---- */
-body:has(.demo-insight-shell) .ant-btn-primary {
-  border-radius: var(--ui-radius-control) !important;
-  box-shadow: var(--ui-shadow-raised) !important;
-}
-
-body:has(.demo-insight-shell) .ant-btn-primary:hover {
-  box-shadow: 0 1px 3px rgba(10, 10, 10, 0.18) !important;
+/* ---- 主按钮：所有页面统一胶囊圆角，尺寸走 antd 默认 ---- */
+.ant-btn-primary {
+  border-radius: 19.2px !important;
 }
 
 /* ---- P1：核心问题卡头部，右上操作与标题垂直居中对齐 ---- */
@@ -199,7 +266,7 @@ body:has(.demo-insight-shell) .ant-btn-primary:hover {
 
 /* ---- P2：列表行 hover 浅底（仅带标题的分区卡片） ---- */
 .demo-insight-shell .insight-panel-main .ant-card:has(.ant-card-head) .ant-card-body > div {
-  transition: background-color 0.15s ease;
+  transition: background-color 150ms var(--ui-ease);
 }
 .demo-insight-shell .insight-panel-main .ant-card:has(.ant-card-head) .ant-card-body > div:hover {
   background: var(--ui-surface-muted);
@@ -240,17 +307,17 @@ body:has(.demo-insight-shell) .ant-btn-primary:hover {
 .demo-insight-shell .demo-insight-pill {
   flex: 1 1 0%;
   min-width: 0;
-  height: 34px !important;
-  padding: 0 15px !important;
+  height: 28px !important;
+  padding: 0 12px !important;
   border: 1px solid transparent !important;
   border-radius: 999px !important;
   color: #686871 !important;
   font-weight: 500 !important;
-  line-height: 32px !important;
+  line-height: 26px !important;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  transition: color 150ms var(--ui-ease), background-color 150ms var(--ui-ease), box-shadow 150ms var(--ui-ease), transform 150ms var(--ui-ease);
 }
 
 /* Override the earlier scroll-tab rule so all nine pills share the full track evenly. */
@@ -273,12 +340,12 @@ body:has(.demo-insight-shell) .ant-btn-primary:hover {
 }
 
 .demo-insight-shell .demo-insight-pill:active {
-  transform: scale(0.97);
+  transform: translateY(1px);
 }
 
 .demo-insight-shell .demo-insight-pill:focus-visible {
-  outline: 2px solid var(--ui-ring) !important;
-  outline-offset: 2px;
+  outline: 3px solid color-mix(in srgb, var(--ui-ring) 30%, transparent) !important;
+  outline-offset: 0;
 }
 
 @media (max-width: 720px) {
@@ -297,8 +364,8 @@ body:has(.demo-insight-shell) .ant-btn-primary:hover {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 32px 16px !important;
+  gap: 16px;
+  padding: 48px 16px !important;
   text-align: center;
 }
 .demo-insight-shell .insight-panel-main .ant-card-body > div.py-5::before {
@@ -312,13 +379,14 @@ body:has(.demo-insight-shell) .ant-btn-primary:hover {
 
 /* ---- P2：页头 demo 徽标 → shadcn Badge 风格 ---- */
 body:has(.demo-insight-shell) .demo-badge {
-  height: auto;
-  padding: 2px 8px;
+  height: 20px;
+  padding: 0 8px;
   border-radius: var(--ui-radius-control);
   border: 1px solid var(--ui-border-subtle);
   background: var(--ui-surface-muted);
   color: var(--ui-muted-foreground);
   font-size: 12px;
+  line-height: 18px;
 }
 
 /* ---- 高频反馈点：文案内联 ×N 样本数徽标 + 查看证据置右 ---- */
@@ -329,14 +397,14 @@ body:has(.demo-insight-shell) .demo-badge {
 .demo-insight-shell .ff-count {
   display: inline-flex;
   align-items: center;
-  height: 18px;
-  margin-left: 6px;
-  padding: 0 6px;
-  border-radius: 6px;
+  height: 20px;
+  margin-left: 8px;
+  padding: 0 8px;
+  border-radius: 999px;
   background: var(--ui-muted);
   color: var(--ui-subtle-foreground, #737373);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   line-height: 1;
   vertical-align: middle;
@@ -353,11 +421,11 @@ body:has(.demo-insight-shell) .demo-badge {
 /* ---- 顶部报告概要（原基础信息，参考截图样式） ---- */
 .demo-insight-shell .insight-hero {
   border: 0;
-  border-radius: 16px;
-  padding: 24px 28px;
+  border-radius: var(--ui-radius-card);
+  padding: 24px;
   background: linear-gradient(180deg, #f2f2ff 0%, rgba(242, 242, 255, 0) 60%);
   box-shadow: 0 0 0 1px #e8e6fa, 0 1px 2px rgba(10, 10, 10, 0.04);
-  margin-bottom: 16px;
+  margin-bottom: 24px;
 }
 
 .demo-insight-shell .insight-hero-eyebrow {
@@ -370,7 +438,7 @@ body:has(.demo-insight-shell) .demo-badge {
 }
 
 .demo-insight-shell .insight-hero-title {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   font-size: 28px;
   line-height: 1.25;
   font-weight: 700;
@@ -382,7 +450,7 @@ body:has(.demo-insight-shell) .demo-badge {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 16px;
+  gap: 8px 16px;
 }
 
 .demo-insight-shell .insight-hero-meta-left {
@@ -401,7 +469,7 @@ body:has(.demo-insight-shell) .demo-badge {
 .demo-insight-shell .insight-hero-meta-right {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .demo-insight-shell .insight-hero-gen {
@@ -413,14 +481,15 @@ body:has(.demo-insight-shell) .demo-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 24px;
-  padding: 0 10px;
+  height: 20px;
+  padding: 0 8px;
   border-radius: 999px;
   border: 1px solid #abefc6;
   background: #ecfdf3;
   color: #067647;
   font-size: 12px;
   font-weight: 600;
+  line-height: 18px;
 }
 
 .demo-insight-shell .insight-hero-status-dot {
@@ -454,7 +523,7 @@ body:has(.demo-insight-shell) .demo-badge {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   margin-left: auto;
 }
 
@@ -463,7 +532,7 @@ body:has(.demo-insight-shell) .demo-badge {
   align-items: center;
   gap: 4px;
   height: 24px;
-  padding: 0 9px;
+  padding: 0 10px;
   border: 1px solid var(--ui-border);
   border-radius: 999px;
   background: var(--ui-surface);
@@ -472,7 +541,7 @@ body:has(.demo-insight-shell) .demo-badge {
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background-color 150ms var(--ui-ease), border-color 150ms var(--ui-ease), color 150ms var(--ui-ease);
 }
 
 .demo-insight-shell .followup-filter-chip:hover {
@@ -492,8 +561,8 @@ body:has(.demo-insight-shell) .demo-badge {
 }
 
 .demo-insight-shell .followup-filter-chip:focus-visible {
-  outline: 2px solid var(--ui-ring);
-  outline-offset: 1px;
+  outline: 3px solid color-mix(in srgb, var(--ui-ring) 30%, transparent);
+  outline-offset: 0;
 }
 
 .demo-insight-shell .ant-card-body.is-filter-empty {
@@ -504,7 +573,8 @@ body:has(.demo-insight-shell) .demo-badge {
 
 .demo-insight-shell .followup-filter-empty {
   color: var(--ui-muted-foreground);
-  font-size: 13px;
+  font-size: 14px;
+  line-height: 20px;
 }
 
 /* ---- 展开负责人下拉时，提升所在卡片层级，避免被后续卡片遮挡或裁剪 ---- */
@@ -522,7 +592,7 @@ body:has(.demo-insight-shell) .demo-badge {
   flex-wrap: wrap;
   gap: 8px;
   margin: 0;
-  padding: 1px 16px 12px 80px;
+  padding: 0 16px 12px 80px;
   color: var(--ui-muted-foreground);
   font-size: 12px;
 }
@@ -530,18 +600,18 @@ body:has(.demo-insight-shell) .demo-badge {
 .demo-insight-shell .followup-check {
   position: relative;
   display: inline-flex;
-  flex: 0 0 18px;
+  flex: 0 0 16px;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   margin: 2px 0 0;
   padding: 0;
-  border: 1.5px solid #b8b8b8;
-  border-radius: 50%;
+  border: 1px solid #b8b8b8;
+  border-radius: var(--ui-radius-xs);
   background: #fff;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 150ms var(--ui-ease), border-color 150ms var(--ui-ease);
 }
 
 .demo-insight-shell .followup-check:hover {
@@ -577,7 +647,7 @@ body:has(.demo-insight-shell) .demo-badge {
 }
 
 .demo-insight-shell .ant-card-body > div:has(+ .followup-controls) {
-  padding-bottom: 3px !important;
+  padding-bottom: 4px !important;
   border-bottom: 0 !important;
 }
 
@@ -591,11 +661,11 @@ body:has(.demo-insight-shell) .demo-badge {
 }
 
 .demo-insight-shell .followup-controls.is-frequent-feedback {
-  padding-left: 46px;
+  padding-left: 48px;
 }
 
 .demo-insight-shell .followup-controls.is-frequent-feedback::after {
-  left: 46px;
+  left: 48px;
 }
 
 .demo-insight-shell .followup-controls:last-child::after {
@@ -623,14 +693,14 @@ body:has(.demo-insight-shell) .demo-badge {
 .demo-insight-shell .followup-completed-tag {
   display: inline-flex;
   align-items: center;
-  height: 19px;
-  padding: 0 7px;
+  height: 20px;
+  padding: 0 8px;
   border: 1px solid #dcefe2;
   border-radius: 999px;
   background: #f2faf4;
   color: #548263;
-  font-size: 11px;
-  line-height: 17px;
+  font-size: 12px;
+  line-height: 18px;
 }
 
 .demo-insight-shell .followup-completed-tag[hidden] {
@@ -647,7 +717,7 @@ body:has(.demo-insight-shell) .demo-badge {
   border-radius: 999px;
   background: var(--ui-muted);
   color: var(--ui-foreground);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 18px;
 }
 
@@ -663,15 +733,15 @@ body:has(.demo-insight-shell) .demo-badge {
   height: 16px;
   padding: 0;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--ui-radius-xs);
   background: transparent;
   color: var(--ui-subtle-foreground);
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 150ms var(--ui-ease), color 150ms var(--ui-ease);
 }
 
 .demo-insight-shell .followup-owner-select svg {
-  transition: transform 0.15s ease;
+  transition: transform 150ms var(--ui-ease);
 }
 
 .demo-insight-shell .followup-owner-select:hover {
@@ -680,8 +750,8 @@ body:has(.demo-insight-shell) .demo-badge {
 }
 
 .demo-insight-shell .followup-owner-select:focus-visible {
-  outline: 2px solid var(--ui-ring);
-  outline-offset: 1px;
+  outline: 3px solid color-mix(in srgb, var(--ui-ring) 30%, transparent);
+  outline-offset: 0;
 }
 
 .demo-insight-shell .followup-controls.is-open .followup-owner-select[aria-expanded="true"] svg {
@@ -692,7 +762,7 @@ body:has(.demo-insight-shell) .demo-badge {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .demo-insight-shell .followup-owner-tags[hidden] {
@@ -700,7 +770,7 @@ body:has(.demo-insight-shell) .demo-badge {
 }
 
 .demo-insight-shell .followup-owner-empty {
-  padding: 6px 8px;
+  padding: 8px 12px;
   color: var(--ui-subtle-foreground);
   font-size: 12px;
   white-space: nowrap;
@@ -710,8 +780,8 @@ body:has(.demo-insight-shell) .demo-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -720,7 +790,7 @@ body:has(.demo-insight-shell) .demo-badge {
   font-size: 13px;
   line-height: 1;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 150ms var(--ui-ease), color 150ms var(--ui-ease);
 }
 
 .demo-insight-shell .followup-owner-remove:hover {
@@ -729,8 +799,8 @@ body:has(.demo-insight-shell) .demo-badge {
 }
 
 .demo-insight-shell .followup-owner-remove:focus-visible {
-  outline: 2px solid var(--ui-ring);
-  outline-offset: 1px;
+  outline: 3px solid color-mix(in srgb, var(--ui-ring) 30%, transparent);
+  outline-offset: 0;
 }
 
 .demo-insight-shell .followup-editor {
@@ -739,12 +809,12 @@ body:has(.demo-insight-shell) .demo-badge {
   top: calc(100% - 6px);
   left: 80px;
   display: none;
-  min-width: 132px;
-  padding: 4px;
+  min-width: 144px;
+  padding: 6px;
   border: 1px solid var(--ui-border);
-  border-radius: 8px;
+  border-radius: var(--ui-radius-control);
   background: var(--ui-surface);
-  box-shadow: 0 5px 14px rgba(10, 10, 10, 0.1);
+  box-shadow: 0 10px 15px -3px rgba(10, 10, 10, 0.1), 0 4px 6px -4px rgba(10, 10, 10, 0.1);
 }
 
 .demo-insight-shell .followup-controls.is-open .followup-editor {
@@ -752,17 +822,17 @@ body:has(.demo-insight-shell) .demo-badge {
 }
 
 .demo-insight-shell .followup-controls.is-frequent-feedback .followup-editor {
-  left: 46px;
+  left: 48px;
 }
 
 .demo-insight-shell .followup-owner-option {
   display: flex;
   align-items: center;
   width: 100%;
-  min-height: 30px;
-  padding: 5px 8px;
+  min-height: 32px;
+  padding: 8px 12px;
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--ui-radius-sm);
   background: transparent;
   color: var(--ui-foreground);
   font: inherit;
@@ -776,7 +846,7 @@ body:has(.demo-insight-shell) .demo-badge {
 }
 
 .demo-insight-shell .followup-owner-option:focus-visible {
-  outline: 2px solid var(--ui-ring);
+  outline: 3px solid color-mix(in srgb, var(--ui-ring) 30%, transparent);
   outline-offset: -2px;
 }
 
@@ -790,14 +860,14 @@ body:has(.demo-insight-shell) .demo-badge {
   }
 
   .demo-insight-shell .followup-controls.is-frequent-feedback::after {
-    left: 46px;
+    left: 48px;
   }
 
   .demo-insight-shell .followup-controls.is-frequent-feedback {
-    padding-left: 46px;
+    padding-left: 48px;
   }
 
   .demo-insight-shell .followup-controls.is-frequent-feedback .followup-editor {
-    left: 46px;
+    left: 48px;
   }
 }

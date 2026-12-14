@@ -4,10 +4,22 @@
    加载顺序需在主样式之后。
    ========================================================================== */
 
+/* 对齐 shadcn-ui-kit 圆角阶梯（--radius: 0.45rem → 2xl/3xl/4xl）与阴影 */
+body:has(.feedback-table-card) {
+  --ui-radius-card: 23.2px;
+  --ui-radius-control: 19.2px;
+  --ui-radius-sm: 15.2px;
+  --ui-radius-xs: 5.2px;
+  --ui-radius-xl: 11.2px;
+  --ui-shadow-card: none;
+  --ui-shadow-raised: 0 1px 3px rgba(10, 10, 10, 0.12), 0 1px 2px rgba(10, 10, 10, 0.08);
+  --ui-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 /* ---- 表格卡片容器：圆角 / 边框 / 阴影对齐洞察页 ---- */
 body:has(.feedback-table-card) .ui-table-card.feedback-table-card {
   border: 1px solid var(--ui-border) !important;
-  border-radius: 12px !important;
+  border-radius: var(--ui-radius-card) !important;
   box-shadow: var(--ui-shadow-card) !important;
   overflow: hidden;
 }
@@ -55,6 +67,19 @@ body:has(.feedback-table-card) .ant-pagination .ant-pagination-item-active a {
   color: var(--ui-foreground) !important;
 }
 
+body:has(.feedback-table-card) .ant-pagination .ant-pagination-item,
+body:has(.feedback-table-card) .ant-pagination .ant-pagination-prev .ant-pagination-item-link,
+body:has(.feedback-table-card) .ant-pagination .ant-pagination-next .ant-pagination-item-link {
+  border-radius: var(--ui-radius-xs) !important;
+}
+
+/* ---- 筛选控件：圆角对齐 shadcn 输入/选择器 ---- */
+body:has(.feedback-table-card) .ant-input,
+body:has(.feedback-table-card) .ant-select .ant-select-selector,
+body:has(.feedback-table-card) .ant-picker {
+  border-radius: var(--ui-radius-control) !important;
+}
+
 /* ---- 「无效」destructive 文本按钮 ---- */
 body:has(.feedback-table-card) .ant-btn-dangerous {
   border-radius: var(--ui-radius-control) !important;
@@ -62,6 +87,48 @@ body:has(.feedback-table-card) .ant-btn-dangerous {
 
 body:has(.feedback-table-card) .ant-btn-dangerous:not(:disabled):hover {
   background: rgba(228, 0, 20, 0.08) !important;
+}
+
+/* ---- 浮层 / 控件兜底：对齐 kit popover 与按钮圆角 ---- */
+body:has(.feedback-table-card) .ant-tooltip-inner {
+  padding: 6px 12px !important;
+  border-radius: var(--ui-radius-xl) !important;
+  font-size: 12px;
+  box-shadow: 0 10px 15px -3px rgba(10, 10, 10, 0.1), 0 4px 6px -4px rgba(10, 10, 10, 0.1);
+}
+
+body:has(.feedback-table-card) .ant-popover-inner,
+body:has(.feedback-table-card) .ant-modal-content,
+body:has(.feedback-table-card) .ant-message-notice-content,
+body:has(.feedback-table-card) .ant-notification-notice,
+body:has(.feedback-table-card) .ant-dropdown-menu,
+body:has(.feedback-table-card) .ant-select-dropdown {
+  border-radius: var(--ui-radius-control) !important;
+  box-shadow: 0 10px 15px -3px rgba(10, 10, 10, 0.1), 0 4px 6px -4px rgba(10, 10, 10, 0.1) !important;
+}
+
+body:has(.feedback-table-card) .ant-dropdown-menu-item,
+body:has(.feedback-table-card) .ant-select-item,
+body:has(.feedback-table-card) .ant-picker-cell-inner {
+  border-radius: var(--ui-radius-sm) !important;
+}
+
+body:has(.feedback-table-card) .ant-btn:not(.ant-btn-circle):not(.ant-btn-round) {
+  border-radius: var(--ui-radius-control) !important;
+}
+
+body:has(.feedback-table-card) .ant-tag {
+  border-radius: 999px !important;
+}
+
+body:has(.feedback-table-card) .ant-checkbox-inner {
+  border-radius: var(--ui-radius-xs) !important;
+}
+
+body:has(.feedback-table-card) .ant-btn:focus-visible,
+body:has(.feedback-table-card) .ant-pagination a:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ui-ring) 30%, transparent) !important;
+  outline-offset: 0;
 }
 
 
@@ -73,7 +140,7 @@ body:has(.feedback-table-card) .feedback-table-card {
 body:has(.feedback-table-card) .feedback-table .ant-table-thead > tr > th {
   position: relative;
   height: 48px;
-  padding: 0 34px 0 12px !important;
+  padding: 0 32px 0 12px !important;
   color: var(--ui-foreground, #0a0a0a) !important;
   font-size: 12px !important;
   font-weight: 500 !important;
@@ -81,11 +148,11 @@ body:has(.feedback-table-card) .feedback-table .ant-table-thead > tr > th {
 }
 
 body:has(.feedback-table-card) .feedback-table .ant-table-tbody > tr > td {
-  padding: 11px 12px !important;
+  padding: 12px !important;
   color: var(--ui-foreground, #0a0a0a);
   font-size: 13px;
   line-height: 1.55;
-  transition: background-color .15s ease;
+  transition: background-color 150ms var(--ui-ease);
 }
 
 body:has(.feedback-table-card) .feedback-table .ant-table-tbody > tr:last-child > td {
