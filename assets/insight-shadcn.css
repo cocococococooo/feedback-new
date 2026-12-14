@@ -449,6 +449,13 @@ body:has(.demo-insight-shell) .demo-badge {
   margin-inline: auto;
 }
 
+/* ---- 展开负责人下拉时，提升所在卡片层级，避免被后续卡片遮挡或裁剪 ---- */
+.demo-insight-shell .ant-card:has(.followup-controls.is-open) {
+  position: relative;
+  z-index: 30;
+  overflow: visible;
+}
+
 /* ---- 洞察问题的轻量跟进状态与负责人 ---- */
 .demo-insight-shell .followup-controls {
   position: relative;
