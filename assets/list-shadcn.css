@@ -70,7 +70,12 @@ body:has(.feedback-table-card) .ant-pagination .ant-pagination-item-active a {
 body:has(.feedback-table-card) .ant-pagination .ant-pagination-item,
 body:has(.feedback-table-card) .ant-pagination .ant-pagination-prev .ant-pagination-item-link,
 body:has(.feedback-table-card) .ant-pagination .ant-pagination-next .ant-pagination-item-link {
-  border-radius: var(--ui-radius-xs) !important;
+  border-radius: 8px !important;
+}
+
+body:has(.feedback-table-card) .ant-pagination .ant-select .ant-select-selector,
+body:has(.feedback-table-card) .ant-pagination .ant-pagination-options-quick-jumper input {
+  border-radius: 8px !important;
 }
 
 /* ---- 筛选控件：圆角对齐 shadcn 输入/选择器 ---- */
