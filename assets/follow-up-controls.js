@@ -38,32 +38,56 @@ function enhanceIssue(row, sectionTitle, week, category) {
   if (row.classList.contains("ff-row")) controls.classList.add("is-frequent-feedback");
   controls.dataset.followupKey = key;
 
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "followup-toggle";
+  toggle.setAttribute("aria-expanded", "false");
+
+  const editor = document.createElement("div");
+  editor.className = "followup-editor";
+
   const status = document.createElement("select");
   status.setAttribute("aria-label", "跟进状态");
+  const unset = document.createElement("option");
+  unset.value = "";
+  unset.textContent = "未设置";
+  status.append(unset);
   STATUS_OPTIONS.forEach((value) => {
     const option = document.createElement("option");
     option.value = value;
     option.textContent = value;
     status.append(option);
   });
-  status.value = STATUS_OPTIONS.includes(saved.status) ? saved.status : "待处理";
+  status.value = STATUS_OPTIONS.includes(saved.status) ? saved.status : "";
 
   const owner = document.createElement("input");
   owner.type = "text";
   owner.value = saved.owner || "";
-  owner.placeholder = "未分配";
+  owner.placeholder = "填写姓名";
   owner.maxLength = 40;
   owner.setAttribute("aria-label", "负责人");
 
   const hint = document.createElement("span");
   hint.className = "followup-local-hint";
-  hint.textContent = "本地记录";
+  hint.textContent = "仅保存在当前浏览器";
+
+  const done = document.createElement("button");
+  done.type = "button";
+  done.className = "followup-done";
+  done.textContent = "完成";
+
+  const updateSummary = () => {
+    const parts = [status.value, owner.value.trim()].filter(Boolean);
+    toggle.textContent = parts.length ? `跟进 · ${parts.join(" · ")}` : "＋ 跟进";
+    controls.classList.toggle("has-value", parts.length > 0);
+  };
 
   const save = () => {
     const all = readFollowUps();
     all[key] = { status: status.value, owner: owner.value.trim() };
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+      updateSummary();
     } catch {
       hint.textContent = "无法保存";
     }
@@ -74,12 +98,23 @@ function enhanceIssue(row, sectionTitle, week, category) {
   owner.addEventListener("keydown", (event) => {
     if (event.key === "Enter") owner.blur();
   });
+  toggle.addEventListener("click", () => {
+    const isOpen = controls.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
+  });
+  done.addEventListener("click", () => {
+    controls.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+  });
 
-  controls.append(
-    hint,
+  editor.append(
     makeControl("状态", status),
     makeControl("负责人", owner),
+    done,
+    hint,
   );
+  controls.append(toggle, editor);
+  updateSummary();
   row.insertAdjacentElement("afterend", controls);
 }
 
