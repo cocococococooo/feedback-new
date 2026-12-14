@@ -52,38 +52,15 @@ function enhanceIssue(row, sectionTitle, week, category) {
 
   const editor = document.createElement("div");
   editor.className = "followup-editor";
-
-  const owner = document.createElement("select");
-  owner.className = "followup-owner-select";
-  owner.setAttribute("aria-label", "指派负责人");
-  const unset = document.createElement("option");
-  unset.value = "";
-  unset.textContent = "选择负责人";
-  owner.append(unset);
-  owners.forEach((name) => {
-    const option = document.createElement("option");
-    option.value = name;
-    option.textContent = name;
-    owner.append(option);
-  });
-  if (saved.owner && !owners.includes(saved.owner)) {
-    const option = document.createElement("option");
-    option.value = saved.owner;
-    option.textContent = saved.owner;
-    owner.append(option);
-  }
-  owner.value = owners.includes(saved.owner) ? saved.owner : "";
-  if (saved.owner && !owners.includes(saved.owner)) owner.value = saved.owner;
-
-  const cancel = document.createElement("button");
-  cancel.type = "button";
-  cancel.className = "followup-cancel";
-  cancel.textContent = "取消";
+  editor.setAttribute("role", "listbox");
+  editor.setAttribute("aria-label", "选择负责人");
+  let assignedOwner = saved.owner || "";
+  const ownerOptions = [...new Set(["", ...owners, ...(assignedOwner ? [assignedOwner] : [])])];
 
   const save = (next = {}) => {
     const all = readFollowUps();
     all[key] = {
-      owner: next.owner ?? owner.value,
+      owner: next.owner ?? assignedOwner,
       complete: next.complete ?? Boolean(all[key]?.complete),
     };
     try {
@@ -96,42 +73,65 @@ function enhanceIssue(row, sectionTitle, week, category) {
   const updateView = (complete = Boolean(saved.complete), assignedOwner = saved.owner || "") => {
     row.classList.toggle("is-complete", complete);
     controls.classList.toggle("is-complete", complete);
-    controls.classList.toggle("is-assigned", Boolean(assignedOwner));
     check.classList.toggle("is-checked", complete);
     check.setAttribute("aria-checked", String(complete));
     check.setAttribute("aria-label", complete ? "标记为未完成" : "标记为已完成");
     toggle.textContent = assignedOwner ? `跟进 · ${assignedOwner}` : "＋ 跟进";
     completedTag.hidden = !complete;
+    controls.classList.toggle("is-assigned", Boolean(assignedOwner));
+    editor.querySelectorAll(".followup-owner-option").forEach((option) => {
+      option.setAttribute("aria-selected", String(option.dataset.owner === assignedOwner));
+    });
   };
+
+  ownerOptions.forEach((name) => {
+    const option = document.createElement("button");
+    option.type = "button";
+    option.className = "followup-owner-option";
+    option.setAttribute("role", "option");
+    option.dataset.owner = name;
+    option.textContent = name || "未指派";
+    option.addEventListener("click", () => {
+      assignedOwner = name;
+      save({ owner: assignedOwner });
+      updateView(row.classList.contains("is-complete"), assignedOwner);
+      controls.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+    });
+    editor.append(option);
+  });
 
   check.addEventListener("click", () => {
     const complete = !row.classList.contains("is-complete");
     save({ complete });
-    updateView(complete, owner.value);
+    updateView(complete, assignedOwner);
   });
   toggle.addEventListener("click", () => {
     const isOpen = controls.classList.toggle("is-open");
     toggle.setAttribute("aria-expanded", String(isOpen));
-    if (isOpen) owner.focus();
-  });
-  owner.addEventListener("change", () => {
-    save({ owner: owner.value });
-    updateView(row.classList.contains("is-complete"), owner.value);
-    controls.classList.remove("is-open");
-    toggle.setAttribute("aria-expanded", "false");
-  });
-  cancel.addEventListener("click", () => {
-    owner.value = saved.owner || "";
-    controls.classList.remove("is-open");
-    toggle.setAttribute("aria-expanded", "false");
   });
 
-  editor.append(owner, cancel);
   controls.append(completedTag, toggle, editor);
   row.insertBefore(check, row.firstChild);
   updateView();
   row.insertAdjacentElement("afterend", controls);
 }
+
+document.addEventListener("pointerdown", (event) => {
+  document.querySelectorAll(".followup-controls.is-open").forEach((controls) => {
+    if (controls.contains(event.target)) return;
+    controls.classList.remove("is-open");
+    controls.querySelector(".followup-toggle")?.setAttribute("aria-expanded", "false");
+  });
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  document.querySelectorAll(".followup-controls.is-open").forEach((controls) => {
+    controls.classList.remove("is-open");
+    controls.querySelector(".followup-toggle")?.setAttribute("aria-expanded", "false");
+  });
+});
 
 function shellOwnerLabel(row) {
   return row.closest(".demo-insight-shell")

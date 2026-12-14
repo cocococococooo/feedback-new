@@ -537,8 +537,7 @@ body:has(.demo-insight-shell) .demo-badge {
   display: none;
 }
 
-.demo-insight-shell .followup-toggle,
-.demo-insight-shell .followup-cancel {
+.demo-insight-shell .followup-toggle {
   padding: 0;
   border: 0;
   background: transparent;
@@ -548,8 +547,7 @@ body:has(.demo-insight-shell) .demo-badge {
   cursor: pointer;
 }
 
-.demo-insight-shell .followup-toggle:hover,
-.demo-insight-shell .followup-cancel:hover {
+.demo-insight-shell .followup-toggle:hover {
   color: #536b91;
 }
 
@@ -575,30 +573,50 @@ body:has(.demo-insight-shell) .demo-badge {
 }
 
 .demo-insight-shell .followup-editor {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% - 6px);
+  left: 80px;
   display: none;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
+  min-width: 132px;
+  padding: 4px;
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  background: var(--ui-surface);
+  box-shadow: 0 5px 14px rgba(10, 10, 10, 0.1);
 }
 
 .demo-insight-shell .followup-controls.is-open .followup-editor {
-  display: inline-flex;
+  display: grid;
 }
 
-.demo-insight-shell .followup-owner-select {
-  box-sizing: border-box;
-  height: 26px;
-  border: 1px solid var(--ui-border);
-  border-radius: 6px;
-  background: var(--ui-surface);
+.demo-insight-shell .followup-controls.is-frequent-feedback .followup-editor {
+  left: 46px;
+}
+
+.demo-insight-shell .followup-owner-option {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 30px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
   color: var(--ui-foreground);
   font: inherit;
-  min-width: 116px;
-  padding: 0 7px;
+  text-align: left;
+  cursor: pointer;
 }
 
-.demo-insight-shell .followup-cancel {
-  color: var(--ui-subtle-foreground);
+.demo-insight-shell .followup-owner-option:hover,
+.demo-insight-shell .followup-owner-option[aria-selected="true"] {
+  background: var(--ui-muted);
+}
+
+.demo-insight-shell .followup-owner-option:focus-visible {
+  outline: 2px solid var(--ui-ring);
+  outline-offset: -2px;
 }
 
 @media (max-width: 720px) {
@@ -616,5 +634,9 @@ body:has(.demo-insight-shell) .demo-badge {
 
   .demo-insight-shell .followup-controls.is-frequent-feedback {
     padding-left: 46px;
+  }
+
+  .demo-insight-shell .followup-controls.is-frequent-feedback .followup-editor {
+    left: 46px;
   }
 }
