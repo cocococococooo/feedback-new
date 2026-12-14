@@ -67,10 +67,6 @@ function enhanceIssue(row, sectionTitle, week, category) {
   owner.maxLength = 40;
   owner.setAttribute("aria-label", "负责人");
 
-  const hint = document.createElement("span");
-  hint.className = "followup-local-hint";
-  hint.textContent = "仅保存在当前浏览器";
-
   const done = document.createElement("button");
   done.type = "button";
   done.className = "followup-done";
@@ -88,8 +84,8 @@ function enhanceIssue(row, sectionTitle, week, category) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
       updateSummary();
-    } catch {
-      hint.textContent = "无法保存";
+    } catch (error) {
+      console.warn("Unable to save insight follow-up locally.", error);
     }
   };
 
@@ -111,7 +107,6 @@ function enhanceIssue(row, sectionTitle, week, category) {
     makeControl("状态", status),
     makeControl("负责人", owner),
     done,
-    hint,
   );
   controls.append(toggle, editor);
   updateSummary();

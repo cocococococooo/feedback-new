@@ -547,11 +547,6 @@ body:has(.demo-insight-shell) .demo-badge {
   padding: 0 8px;
 }
 
-.demo-insight-shell .followup-local-hint {
-  color: var(--ui-subtle-foreground);
-  font-size: 10px;
-}
-
 .demo-insight-shell .followup-done {
   color: var(--ui-subtle-foreground);
 }
