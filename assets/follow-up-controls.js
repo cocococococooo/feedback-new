@@ -18,14 +18,16 @@ function enhanceIssue(row, sectionTitle, week, category) {
   if (!text) return;
 
   const key = JSON.stringify([week, category, sectionTitle, text]);
-  let controls = row.nextElementSibling?.classList.contains("followup-controls")
+  const existingControls = row.nextElementSibling?.classList.contains("followup-controls")
     ? row.nextElementSibling
     : null;
-  if (controls?.dataset.followupKey === key) return;
-  controls?.remove();
+  const existingChecks = row.querySelectorAll(":scope > .followup-check");
+  if (existingControls?.dataset.followupKey === key && existingChecks.length === 1) return;
+  existingControls?.remove();
+  existingChecks.forEach((node) => node.remove());
 
   const saved = readFollowUps()[key] || {};
-  controls = document.createElement("div");
+  const controls = document.createElement("div");
   controls.className = "followup-controls";
   if (row.classList.contains("ff-row")) controls.classList.add("is-frequent-feedback");
   controls.dataset.followupKey = key;
@@ -230,8 +232,29 @@ function shellOwnerLabel(row) {
     ?.match(/负责人：(.+?)[，,]/)?.[1] || "";
 }
 
+function cleanupInjected(shell) {
+  shell.querySelectorAll(".followup-controls").forEach((controls) => {
+    const prev = controls.previousElementSibling;
+    if (!prev || !prev.classList.contains("ff-row")) controls.remove();
+  });
+  shell.querySelectorAll(".ff-row").forEach((row) => {
+    let sibling = row.nextElementSibling;
+    let seen = false;
+    while (sibling && sibling.classList.contains("followup-controls")) {
+      if (seen) sibling.remove();
+      else seen = true;
+      sibling = sibling.nextElementSibling;
+    }
+  });
+  shell.querySelectorAll(".followup-check").forEach((check) => {
+    const row = check.parentElement;
+    if (!row || !row.classList.contains("ff-row")) check.remove();
+  });
+}
+
 function enhanceInsightRows() {
   document.querySelectorAll(".demo-insight-shell").forEach((shell) => {
+    cleanupInjected(shell);
     const week = shell.querySelector(".insight-hero-eyebrow")?.textContent.trim() || "当前报告";
     const category = shell.querySelector(".demo-insight-pill.is-active")?.textContent.trim() || "全部分类";
 
@@ -241,6 +264,7 @@ function enhanceInsightRows() {
       const body = card.querySelector(".ant-card-body");
       if (!body) return;
       [...body.children].forEach((row) => {
+        if (!row.classList.contains("ff-row")) return;
         if (row.matches(".ant-empty, .followup-controls")) return;
         enhanceIssue(row, title, week, category);
       });
